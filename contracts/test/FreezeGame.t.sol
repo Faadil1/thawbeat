@@ -95,10 +95,10 @@ contract FreezeGameTest is Test {
         assertEq(eb.points, 633);
         assertTrue(ea.scored && eb.scored);
         assertFalse(ec.revealed); // unrevealed: sealed but never scored
-        (, uint32 revealedA,, uint32 bullA, uint64 totalA) = game.stats(alice);
-        assertEq(revealedA, 1);
-        assertEq(bullA, 1); // within 25 bps
-        assertEq(totalA, 983);
+        // Historical replays never touch the live player record.
+        (uint32 sealedA, uint32 revealedA, uint32 scoredA, uint32 bullA, uint64 totalA) = game.stats(alice);
+        assertEq(sealedA + revealedA + scoredA + bullA, 0);
+        assertEq(totalA, 0);
 
         (, s) = game.getRound(id);
         assertEq(s.commits, 3);
@@ -191,16 +191,84 @@ contract FreezeGameTest is Test {
         game.resolve(id, _thaw(), keccak256("t"));
     }
 
-    function test_cancelPhaseChanged_onlyRelayer_onlyOpen() public {
-        uint256 id = _create(_replayParams());
+    function _liveParams() internal view returns (FreezeGame.RoundParams memory p) {
+        p = _replayParams();
+        p.replay = false;
+        p.freezeCutoff = p.commitDeadline;
+    }
+
+    function test_liveRoundCountsStats_andThawFromThePastBeforeCutoffCancels() public {
+        uint256 id = _create(_liveParams());
+        _seal(id, alice, 200, "a");
+        vm.warp(T0 + 601);
         vm.prank(alice);
-        vm.expectRevert(FreezeGame.NotRelayer.selector);
-        game.cancelPhaseChanged(id);
+        game.reveal(id, 200, "a");
+        (uint32 sealedA, uint32 revealedA,,,) = game.stats(alice);
+        assertEq(sealedA, 1);
+        assertEq(revealedA, 1);
+        // The real thaw (Dec 7) is older than this live round's cutoff, so it must cancel, not score.
         vm.prank(relayer);
-        game.cancelPhaseChanged(id);
+        game.resolve(id, _thaw(), keccak256("t"));
+        (, FreezeGame.RoundState memory s) = game.getRound(id);
+        assertEq(uint8(s.cancelReason), uint8(FreezeGame.CancelReason.ThawedBeforeCommitClose));
+    }
+
+    function test_oneLiveGamePerAnchor_replaysUnaffected() public {
+        _create(_liveParams());
         vm.prank(relayer);
-        vm.expectRevert(abi.encodeWithSelector(FreezeGame.WrongStatus.selector, FreezeGame.Status.Cancelled));
-        game.cancelPhaseChanged(id);
+        vm.expectRevert(abi.encodeWithSelector(FreezeGame.BadParams.selector, "anchorAlreadyUsed"));
+        game.createRound(_liveParams());
+        _create(_replayParams());
+        _create(_replayParams());
+        FreezeGame.RoundParams memory other = _liveParams();
+        other.sourceFeed = address(0xBEEF); // a different feed with the same round id is a different freeze
+        _create(other);
+    }
+
+    function test_replayMustBeHistorical() public {
+        FreezeGame.RoundParams memory p = _replayParams();
+        p.freezeCutoff = T0 + 1;
+        vm.prank(relayer);
+        vm.expectRevert(abi.encodeWithSelector(FreezeGame.BadParams.selector, "replayNotHistorical"));
+        game.createRound(p);
+    }
+
+    function test_replayRejectsFutureThaw_andInconsistentThaw() public {
+        uint256 id = _create(_replayParams());
+        vm.warp(T0 + 601);
+        FreezeGame.FeedPoint memory t = _thaw();
+        t.updatedAt = uint64(block.timestamp + 1);
+        vm.prank(relayer);
+        vm.expectRevert(FreezeGame.ThawFromFuture.selector);
+        game.resolve(id, t, keccak256("t"));
+        t = _thaw();
+        t.startedAt = t.updatedAt + 1;
+        vm.prank(relayer);
+        vm.expectRevert(abi.encodeWithSelector(FreezeGame.BadParams.selector, "thawTime"));
+        game.resolve(id, t, keccak256("t"));
+        t = _thaw();
+        t.sourceBlock = SRC_BLOCK - 1;
+        vm.prank(relayer);
+        vm.expectRevert(abi.encodeWithSelector(FreezeGame.BadParams.selector, "thawSourceBlock"));
+        game.resolve(id, t, keccak256("t"));
+    }
+
+    function test_unrepresentableMoveRevertsThenExpires() public {
+        FreezeGame.RoundParams memory p = _replayParams();
+        p.anchor.answer = 1;
+        uint256 id = _create(p);
+        vm.warp(T0 + 601);
+        FreezeGame.FeedPoint memory t = _thaw();
+        t.answer = int256(1) << 127; // a ~1.7e38x move: cannot be expressed as int32 bps
+        vm.prank(relayer);
+        vm.expectRevert(abi.encodeWithSelector(FreezeGame.BadParams.selector, "moveOutOfRange"));
+        game.resolve(id, t, keccak256("t"));
+        t.answer = (int256(1) << 128) + 1;
+        vm.prank(relayer);
+        vm.expectRevert(FreezeGame.BadAnswer.selector);
+        game.resolve(id, t, keccak256("t"));
+        vm.warp(T0 + 1201);
+        game.expire(id);
     }
 
     // ---------------------------------------------------------------- commitments

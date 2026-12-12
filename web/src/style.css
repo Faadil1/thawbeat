@@ -90,7 +90,7 @@ a { color: var(--ice); }
 
 /* ---------------------------------------------------------------- replay */
 .replay { border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px; }
-.replay-label { display: inline-block; margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--thaw); border: 1px solid rgba(255, 179, 92, 0.4); padding: 3px 8px; border-radius: 999px; }
+.replay-label { display: inline-block; margin: 0 0 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--thaw); border: 1px solid rgba(255, 179, 92, 0.4); padding: 3px 8px; border-radius: 999px; }
 .result { margin-top: 16px; text-align: center; }
 .result .big { font-size: 40px; font-weight: 700; color: var(--thaw); margin: 0; }
 .result .score { font-size: 18px; }

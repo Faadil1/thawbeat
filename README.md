@@ -55,19 +55,29 @@ multiplier). It is not the raw NVIDIA share price, and the page says so.
 - **Reveal** opens only after sealing closes. Unrevealed seals are never scored.
 - **Resolution** must use exactly `anchor.roundId + 1`, the first post-freeze round. If that round was published at
   or before the freeze cutoff (for live rounds, the commit deadline), the round is **cancelled**, not scored. If no
-  evidence arrives by the resolve deadline, **anyone** can cancel it. The relayer may cancel only for a source-feed
-  phase change.
+  evidence arrives by the resolve deadline (including a source-feed phase change, where `anchor + 1` never exists),
+  **anyone** can expire it. The relayer has no cancel button.
+- **One live game per freeze:** a second live game on the same feed and anchor round is rejected.
+- **Replays are isolated:** a replay round must be entirely in the past when created, and replay entries never touch
+  the player record (`stats`). Only live rounds count.
+- **Sanity bounds:** answers are capped at 2^128, the move must fit in `int32` basis points, the thaw's timestamps must
+  be ordered and not in the future, and its source block cannot precede the anchor's.
 - **Scoring** is deterministic: 1000 points minus 1 per basis point of error, floored at 0. A "bullseye" is within
   0.25%. Points and stats are plain counters: no token, nothing transferable.
-- **Tests:** 18 Foundry tests including a 1,000-run fuzz test (`forge test`), and a full local lifecycle on anvil
-  (`scripts/local-e2e.sh`).
+- **Tests:** 22 Foundry tests including a 1,000-run fuzz test (`forge test`), 10 offline relay tests
+  (`python3 relay/test_relay.py`), 6 web logic tests, and a full local lifecycle on anvil (`scripts/local-e2e.sh`).
 
 ### Trust model (please read)
 
 The price lives on Base mainnet; the game runs on Base Sepolia. A single relayer key copies mainnet rounds across.
 
-- The relayer **can** misreport a round's numbers.
-- The relayer **cannot** pick which round settles a game: the contract enforces `anchor + 1`.
+- The relayer **can** misreport a round's numbers, choose which anchor to publish, or withhold the thaw (the round
+  then expires, unscored). An evidence hash commits to a file; it does not prove the file came from Chainlink.
+- Given the anchor it published, the relayer **cannot** pick which round settles a game (the contract enforces
+  `anchor + 1`), cannot cancel a game, cannot change a game's parameters, and cannot open a second live game on the
+  same freeze.
+- Before sending a thaw, the relay script checks the evidence against the target game (chain, feed, symbol, anchor
+  round, replay or live). That guards against operator mistakes, not against a dishonest relayer.
 - Every relayed field (chain id, feed, round id, answer, decimals, `startedAt`, `updatedAt`, mainnet block) is
   stored, emitted and kept in `evidence/`. Anyone can check it:
   `cast call <feed> 'getRoundData(uint80)(uint80,int256,uint256,uint256,uint80)' <roundId> --rpc-url https://mainnet.base.org`
@@ -95,10 +105,25 @@ Web env (optional): `VITE_FREEZE_GAME`, `VITE_FREEZE_DEPLOY_BLOCK`, `VITE_REPLAY
 
 ```bash
 cast wallet import freeze-relayer --interactive   # your own Base Sepolia test key; never shared
-cd contracts && forge script script/Deploy.s.sol --rpc-url https://sepolia.base.org --account freeze-relayer --broadcast
-export FREEZE_GAME=<address> SEPOLIA_RPC_URL=https://sepolia.base.org ETH_KEYSTORE_ACCOUNT=freeze-relayer ETH_PASSWORD=<password file>
-python3 relay/relay.py create evidence/live/nvda-anchor-2514.json --commit-deadline <unix> --reveal-deadline <unix> --resolve-deadline <unix> --send
+export ETH_KEYSTORE_ACCOUNT=freeze-relayer ETH_PASSWORD=<password file>
+scripts/sepolia.sh preflight     # read-only: chain id 84532, balance, live feed state, evidence hash
+scripts/sepolia.sh deploy        # FreezeGame; writes deployments/base-sepolia.env
+scripts/sepolia.sh live          # this weekend's NVDA round; sealing closes Sun Dec 13 22:59 UTC
+scripts/sepolia.sh replay-demo   # labelled Dec 4-7 replay: create, builder demo seal, resolve, reveal
 ```
+
+Every step checks the chain id (84532) before signing and stops on anything unexpected.
+
+## Review and testing
+
+- **Independent contract review (Codex, Dec 12).** A source review with 14 adversarial Foundry tests and offline relay
+  probes. It found 0 critical, 0 high, 4 medium, 6 low and 2 informational findings. All medium and low findings were
+  fixed (see `evidence/review/`). Every Codex test that had reproduced a defect now fails at the new guard. This is a
+  review, not an audit or a certification.
+- **Browser validation (Dec 12)** in headless Chromium at desktop (1280 px) and mobile (390 px) sizes, against the
+  real Base mainnet feed. Wallet flows were driven with a scripted test wallet against a local chain with Base
+  Sepolia's chain id, because no real wallet extension is available in this environment. See
+  `evidence/browser/REPORT.md`.
 
 ## Built during the season
 
@@ -110,7 +135,7 @@ Feed addresses were cross-checked against the open-source
 ## Status, honestly
 
 - Contracts, relay, evidence and web app: working locally; tests pass.
-- Base Sepolia deployment: **pending the owner's deployment key and test ETH.**
+- Base Sepolia deployment: **pending the owner's deployment key and test ETH** (see `deployments/` once done).
 - The first live thaw for this weekend's round is expected around Mon Dec 14, 01:00 UTC, which is **after** the
   competition deadline. The demo shows a live open round plus a labelled historical replay.
 - No users, participants or traction are claimed.

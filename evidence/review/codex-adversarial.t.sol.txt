@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.28;
+import {Test, stdError} from "forge-std/Test.sol";
+import {FreezeGame as G} from "../src/FreezeGame.sol";
+
+contract AdversarialTest is Test {
+    G g;
+    bytes32 constant H = bytes32(uint256(1));
+    uint80 constant A = (2 << 64) + 7;
+    address constant P = address(123);
+
+    function setUp() public {
+        vm.warp(100);
+        g = new G(address(this));
+    }
+
+    function params() internal pure returns (G.RoundParams memory) {
+        return
+            G.RoundParams(
+                8453, address(42), 8, "NVDAc", false, G.FeedPoint(A, 10000, 80, 90, 50), H, 110, 130, 120, 110
+            );
+    }
+
+    function thaw(int256 price) internal pure returns (G.FeedPoint memory) {
+        return G.FeedPoint(A + 1, price, 111, 111, 60);
+    }
+
+    function state(uint256 id) internal view returns (G.RoundState memory s) {
+        (, s) = g.getRound(id);
+    }
+
+    function seal(uint256 id, bytes32 h) internal {
+        vm.prank(P);
+        g.seal(id, h);
+    }
+
+    function testCopiedDomainsFailAtReveal() public {
+        vm.chainId(84532);
+        for (uint256 i = 1; i <= 4; i++) {
+            G.RoundParams memory q = params();
+            q.sourceFeed = address(uint160(41 + i)); // distinct freezes: one live game per anchor
+            g.createRound(q);
+        }
+        seal(1, g.commitmentFor(2, P, -1, H));
+        seal(2, g.commitmentFor(2, address(this), -1, H));
+        seal(3, new G(address(this)).commitmentFor(3, P, -1, H));
+        vm.chainId(8453);
+        seal(4, g.commitmentFor(4, P, -1, H));
+        vm.chainId(84532);
+        vm.startPrank(P);
+        for (uint256 i = 1; i <= 4; i++) {
+            vm.warp(111);
+            vm.expectRevert(G.CommitmentMismatch.selector);
+            g.reveal(i, -1, H);
+        }
+    }
+
+    function testInclusiveWindowsAndDuplicates() public {
+        g.createRound(params());
+        vm.warp(110);
+        seal(1, g.commitmentFor(1, P, -5000, H));
+        vm.expectRevert(G.AlreadySealed.selector);
+        seal(1, H);
+        vm.expectRevert(G.RevealNotOpen.selector);
+        g.reveal(1, 0, H);
+        vm.expectRevert(G.ResolveNotOpen.selector);
+        g.resolve(1, thaw(5000), H);
+        vm.warp(111);
+        vm.expectRevert(G.CommitClosed.selector);
+        g.seal(1, H);
+        vm.warp(120);
+        vm.expectRevert(G.NotExpired.selector);
+        g.expire(1);
+        g.resolve(1, thaw(5000), H);
+        vm.warp(130);
+        vm.startPrank(P);
+        g.reveal(1, -5000, H);
+        vm.expectRevert(G.AlreadyRevealed.selector);
+        g.reveal(1, -5000, H);
+        vm.expectRevert(G.AlreadyScored.selector);
+        g.score(1, P);
+        assertEq(g.getEntry(1, P).points, 1000);
+    }
+
+    function testLostSaltDoesNotBlockResolution() public {
+        g.createRound(params());
+        seal(1, g.commitmentFor(1, P, 5000, H));
+        vm.warp(111);
+        g.resolve(1, thaw(15000), H);
+        vm.startPrank(P);
+        vm.expectRevert(G.CommitmentMismatch.selector);
+        g.reveal(1, 5000, 0);
+        vm.warp(131);
+        vm.expectRevert(G.RevealClosed.selector);
+        g.reveal(1, 5000, H);
+        vm.expectRevert(G.NotRevealed.selector);
+        g.score(1, P);
+        assertFalse(g.getEntry(1, P).scored);
+    }
+
+    function testReplayPollutesStatsButNotLiveEntry() public {
+        G.RoundParams memory p = params();
+        g.createRound(p);
+        p.replay = true;
+        p.freezeCutoff = 95;
+        g.createRound(p);
+        seal(2, g.commitmentFor(2, P, 25, H));
+        G.FeedPoint memory t = thaw(10025);
+        t.startedAt = 96;
+        t.updatedAt = 97;
+        vm.warp(111);
+        g.resolve(2, t, H);
+        vm.prank(P);
+        g.reveal(2, 25, H);
+        (uint32 a, uint32 b, uint32 c, uint32 d, uint64 e) = g.stats(P);
+        assertEq(a, 1);
+        assertEq(b, 1);
+        assertEq(c, 1);
+        assertEq(d, 1);
+        assertEq(e, 1000);
+        assertEq(state(1).commits, 0);
+        assertEq(g.getEntry(1, P).commitment, 0);
+        g.resolve(1, t, H);
+        assertEq(uint256(state(1).cancelReason), uint256(G.CancelReason.ThawedBeforeCommitClose));
+    }
+
+    function testSameIdDifferentFeedsAndImpossibleMetadata() public {
+        G.RoundParams memory p = params();
+        g.createRound(p);
+        p.sourceFeed = address(43);
+        g.createRound(p);
+        G.FeedPoint memory t = thaw(12000);
+        t.startedAt = 999;
+        t.sourceBlock = 1;
+        vm.warp(111);
+        g.resolve(1, t, H);
+        g.resolve(2, t, H);
+        assertEq(state(1).actualBps, 2000);
+        assertEq(state(2).actualBps, 2000);
+    }
+
+    function testPhaseEdgesGapAndExpiry() public {
+        G.RoundParams memory p = params();
+        p.anchor.roundId = 3 << 64;
+        vm.expectRevert(abi.encodeWithSelector(G.BadParams.selector, "anchorRoundId"));
+        g.createRound(p);
+        p.anchor.roundId = (3 << 64) - 1;
+        vm.expectRevert(abi.encodeWithSelector(G.BadParams.selector, "anchorRoundId"));
+        g.createRound(p);
+        p.anchor.roundId = type(uint80).max;
+        vm.expectRevert(abi.encodeWithSelector(G.BadParams.selector, "anchorRoundId"));
+        g.createRound(p);
+        p.anchor.roundId--;
+        g.createRound(p);
+        g.createRound(params());
+        vm.warp(111);
+        G.FeedPoint memory t = thaw(10000);
+        t.roundId = type(uint80).max;
+        g.resolve(1, t, H);
+        t.roundId = (3 << 64) + 1;
+        vm.expectRevert(abi.encodeWithSelector(G.NotFirstPostFreezeRound.selector, A + 1, t.roundId));
+        g.resolve(2, t, H);
+        t.roundId = A + 2;
+        vm.expectRevert(abi.encodeWithSelector(G.NotFirstPostFreezeRound.selector, A + 1, t.roundId));
+        g.resolve(2, t, H);
+        vm.warp(121);
+        vm.expectRevert(G.ResolveClosed.selector);
+        g.resolve(2, thaw(10000), H);
+        vm.prank(P);
+        g.expire(2);
+        assertEq(uint256(state(2).cancelReason), uint256(G.CancelReason.NoResolutionEvidence));
+    }
+
+    function testCutoffEqualityCancels() public {
+        g.createRound(params());
+        G.FeedPoint memory t = thaw(10001);
+        t.startedAt = 110;
+        t.updatedAt = 110;
+        vm.warp(111);
+        g.resolve(1, t, H);
+        assertEq(uint256(state(1).cancelReason), uint256(G.CancelReason.ThawedBeforeCommitClose));
+    }
+
+    function testInt32WrapAwardsPerfectScore() public {
+        g.createRound(params());
+        g.createRound(params());
+        seal(1, g.commitmentFor(1, P, 0, H));
+        vm.warp(111);
+        g.resolve(1, thaw(10000 + 2 ** 32), H);
+        g.resolve(2, thaw(10000 + 2 ** 31), H);
+        vm.prank(P);
+        g.reveal(1, 0, H);
+        assertEq(state(1).actualBps, 0);
+        assertEq(g.getEntry(1, P).points, 1000);
+        assertEq(state(2).actualBps, type(int32).min);
+    }
+
+    function testIntermediateOverflowEvenForSmallMove() public {
+        G.RoundParams memory p = params();
+        p.anchor.answer = type(int256).max;
+        g.createRound(p);
+        vm.warp(111);
+        vm.expectRevert(stdError.arithmeticError);
+        g.resolve(1, thaw(p.anchor.answer - p.anchor.answer / 100), H);
+        assertEq(state(1).thaw.roundId, 0);
+        vm.warp(121);
+        g.expire(1);
+    }
+
+    function testFuzzSignedTruncation(uint96 answer) public {
+        G.RoundParams memory p = params();
+        p.anchor.answer = 1e27;
+        g.createRound(p);
+        vm.warp(111);
+        int256 price = int256(uint256(answer)) + 1;
+        g.resolve(1, thaw(price), H);
+        assertEq(int256(state(1).actualBps), (price - 1e27) / 1e23);
+    }
+
+    function testPointsFullRange() public view {
+        (uint32 err, uint16 pts) = g.pointsFor(type(int32).min, type(int32).max);
+        assertEq(err, type(uint32).max);
+        assertEq(pts, 0);
+    }
+
+    function testDuplicateLiveFreezeScoresTwice() public {
+        for (uint256 i = 1; i <= 2; i++) {
+            g.createRound(params());
+            seal(i, g.commitmentFor(i, P, 0, H));
+        }
+        vm.warp(111);
+        for (uint256 i = 1; i <= 2; i++) {
+            g.resolve(i, thaw(10000), H);
+            vm.prank(P);
+            g.reveal(i, 0, H);
+        }
+        (,,,, uint64 points) = g.stats(P);
+        assertEq(points, 2000);
+    }
+
+    function testFutureReplayCanScore() public {
+        G.RoundParams memory p = params();
+        p.replay = true;
+        p.freezeCutoff = 1000;
+        g.createRound(p);
+        vm.warp(111);
+        G.FeedPoint memory t = thaw(10000);
+        t.updatedAt = 1001;
+        g.resolve(1, t, H);
+        assertEq(uint256(state(1).status), uint256(G.Status.Resolved));
+    }
+}

@@ -147,6 +147,8 @@ $("unseal-btn").addEventListener("click", () => {
 });
 
 function showSealed(bps: number) {
+  guess.value = String(bps);
+  updateGuessPrice();
   guess.disabled = true;
   $("seal-btn").hidden = true;
   $("sealed").hidden = false;
@@ -180,8 +182,11 @@ function renderOnchain(bps: number) {
         : `<p class="help">Needs a browser wallet with a little Base Sepolia test ETH (free from a faucet).</p>`);
     $("seal-chain")?.addEventListener("click", () => sealChain(r.id, bps));
   } else if (now() <= revealUntil) {
-    box.innerHTML = `Sealing is closed. If you sealed onchain from this device, open your seal now.<br/><button id="reveal-chain" class="ghost">Open my seal</button>`;
+    box.innerHTML =
+      `<p>Sealing is closed. If you sealed onchain, open your seal now.</p><button id="reveal-chain" class="ghost">Open my seal</button>` +
+      keyLoader();
     $("reveal-chain")?.addEventListener("click", () => revealChain(r.id));
+    wireKeyLoader(r.id);
   } else {
     box.innerHTML = `The reveal window for this round has ended.`;
   }
@@ -209,24 +214,57 @@ async function sealChain(id: bigint, bps: number) {
       `<p class="ok">Sealed onchain ✓ <a href="${explorer.tx(hash)}" target="_blank" rel="noopener">view transaction</a></p>` +
       `<p class="help">Your guess is hidden until you open it. Keep this device, or <a href="${blob}" download="freeze-seal-${id}.json">download your seal key</a>; you need it to open your seal.</p>`;
   } catch (e) {
-    box.innerHTML = `Not sealed onchain: ${(e as Error).message.split("\n")[0]}. Your draft is still saved here.`;
+    box.innerHTML = `Not sealed onchain: ${firstLine(e)}. Your draft is still saved here.`;
   }
 }
+
+const keyLoader = () =>
+  `<p class="help"><label for="seal-file">Sealed on another device? Load your seal key file:</label> ` +
+  `<input id="seal-file" type="file" accept="application/json,.json" /></p><p id="seal-file-msg" class="help" role="status"></p>`;
+
+function wireKeyLoader(id: bigint) {
+  $<HTMLInputElement>("seal-file")?.addEventListener("change", async (ev) => {
+    const msg = $("seal-file-msg");
+    const file = (ev.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    try {
+      const rec = JSON.parse(await file.text()) as { bps: number; salt: string; account: string; id: string };
+      if (String(rec.id) !== String(id)) throw new Error(`that key is for round #${rec.id}, not #${id}`);
+      if (!/^0x[0-9a-fA-F]{64}$/.test(rec.salt) || !Number.isInteger(rec.bps)) throw new Error("that file isn't a seal key");
+      localStorage.setItem(sealKey(id, rec.account), JSON.stringify(rec));
+      msg.textContent = `Seal key loaded for ${rec.account.slice(0, 6)}…${rec.account.slice(-4)}. Now open your seal.`;
+    } catch (e) {
+      msg.textContent = `Couldn't use that file: ${(e as Error).message}.`;
+    }
+  });
+}
+
+const firstLine = (e: unknown) => (e as Error).message.split("\n")[0].replace(/\.$/, "");
 
 async function revealChain(id: bigint) {
   const box = $("onchain");
   try {
     const { wallet, account } = await connect();
+    const entry = await getEntry(id, account);
+    if (entry.revealed) {
+      box.innerHTML = `<p class="ok">Already opened ✓ Your sealed guess was ${formatBps(Number(entry.predictionBps))}.</p>`;
+      return;
+    }
     const raw = localStorage.getItem(sealKey(id, account));
     if (!raw) {
-      box.innerHTML = `No seal key for this wallet on this device.`;
+      box.innerHTML =
+        `<p>No seal key for this wallet on this device. If you downloaded it when you sealed, load it, then open your seal.</p>` +
+        keyLoader() +
+        `<button id="reveal-chain" class="ghost">Open my seal</button>`;
+      wireKeyLoader(id);
+      $("reveal-chain")?.addEventListener("click", () => revealChain(id));
       return;
     }
     const rec = JSON.parse(raw) as { bps: number; salt: Hex };
     const hash = await revealOnchain(wallet, account as Address, id, rec.bps, rec.salt);
     box.innerHTML = `<p class="ok">Opened ✓ <a href="${explorer.tx(hash)}" target="_blank" rel="noopener">view transaction</a></p>`;
   } catch (e) {
-    box.innerHTML = `Couldn't open the seal: ${(e as Error).message.split("\n")[0]}`;
+    box.innerHTML = `Couldn't open the seal: ${firstLine(e)}.`;
   }
 }
 

@@ -6,3 +6,4 @@ web/dist/
 .env
 *.key
 keystore*
+deployments/*.local.json

@@ -8,8 +8,11 @@ pragma solidity ^0.8.24;
 ///  - The source price feed (Chainlink "Coinbase <TICKER>" total-return feed) lives on Base
 ///    mainnet. This contract runs on Base Sepolia and cannot read mainnet. A single relayer
 ///    (immutable, set at deployment) copies mainnet feed rounds into this contract.
-///  - The relayer CAN lie about a round's numbers. It CANNOT choose which round settles a game:
+///  - The relayer CAN lie about a round's numbers, and it CAN withhold settlement (the round then
+///    expires). Given the anchor it published, it CANNOT choose which round settles a game:
 ///    resolution must be exactly the round after the frozen anchor round (anchor.roundId + 1).
+///    It has no discretionary cancel, and it cannot open two live games on the same anchor.
+///  - Historical replay rounds never touch player stats, so replays can't inflate any record.
 ///    Every relayed field (chain id, feed, round id, answer, decimals, timestamps, mainnet block)
 ///    is stored and emitted so anyone can check it with getRoundData on Base mainnet.
 ///  - This is not trustless cross-chain verification.
@@ -29,9 +32,8 @@ contract FreezeGame {
         /// predictions sealed up to the commit deadline could have seen the thaw.
         ThawedBeforeCommitClose,
         /// No valid resolution evidence arrived before the resolve deadline.
-        NoResolutionEvidence,
-        /// The source feed moved to a new aggregator phase, so anchor.roundId + 1 never exists.
-        SourceFeedPhaseChanged
+        /// (Also covers a source-feed phase change, where anchor.roundId + 1 never exists.)
+        NoResolutionEvidence
     }
 
     /// A single Chainlink round as read on the source chain.
@@ -90,6 +92,7 @@ contract FreezeGame {
     int32 public constant MAX_PREDICTION_BPS = 5000; // +/- 50%
     uint16 public constant MAX_POINTS = 1000; // exact guess
     uint32 public constant BULLSEYE_BPS = 25; // within 0.25%
+    int256 public constant MAX_ANSWER = int256(1) << 128; // keeps bps arithmetic far from overflow
 
     // ----------------------------------------------------------------- state
 
@@ -99,7 +102,10 @@ contract FreezeGame {
     mapping(uint256 => RoundParams) private _params;
     mapping(uint256 => RoundState) private _state;
     mapping(uint256 => mapping(address => Entry)) private _entries;
+    /// Live (non-replay) player record. Replay rounds never write here.
     mapping(address => PlayerStats) public stats;
+    /// keccak256(sourceChainId, sourceFeed, anchor.roundId) => live game id; one live game per freeze.
+    mapping(bytes32 => uint256) public liveGameForAnchor;
 
     // ---------------------------------------------------------------- events
 
@@ -159,7 +165,6 @@ contract FreezeGame {
     error NotRevealed();
     error AlreadyScored();
     error NotExpired();
-    error ReasonNotAllowed();
 
     constructor(address relayer_) {
         if (relayer_ == address(0)) revert BadParams("relayer");
@@ -177,7 +182,8 @@ contract FreezeGame {
         if (p.sourceChainId == 0) revert BadParams("sourceChainId");
         if (p.sourceFeed == address(0)) revert BadParams("sourceFeed");
         if (p.symbol == bytes16(0)) revert BadParams("symbol");
-        if (p.anchor.answer <= 0) revert BadParams("anchorAnswer");
+        if (p.anchor.answer <= 0 || p.anchor.answer > MAX_ANSWER) revert BadParams("anchorAnswer");
+        if (p.anchor.sourceBlock == 0) revert BadParams("anchorSourceBlock");
         if (uint64(p.anchor.roundId) == 0 || uint64(p.anchor.roundId) == type(uint64).max) {
             revert BadParams("anchorRoundId");
         }
@@ -194,9 +200,17 @@ contract FreezeGame {
             // IS the commit deadline. A thaw published before it cancels the round.
             if (p.freezeCutoff != p.commitDeadline) revert BadParams("liveCutoff");
             if (p.anchor.updatedAt > block.timestamp) revert BadParams("anchorFuture");
+        } else {
+            // Replays are history: the whole freeze window must already be in the past.
+            if (p.freezeCutoff > block.timestamp) revert BadParams("replayNotHistorical");
         }
 
         id = ++roundCount;
+        if (!p.replay) {
+            bytes32 key = keccak256(abi.encode(p.sourceChainId, p.sourceFeed, p.anchor.roundId));
+            if (liveGameForAnchor[key] != 0) revert BadParams("anchorAlreadyUsed");
+            liveGameForAnchor[key] = id;
+        }
         _params[id] = p;
         _state[id].status = Status.Open;
 
@@ -241,7 +255,7 @@ contract FreezeGame {
         if (e.commitment != bytes32(0)) revert AlreadySealed();
         e.commitment = commitment;
         s.commits += 1;
-        stats[msg.sender].sealedCount += 1;
+        if (!p.replay) stats[msg.sender].sealedCount += 1;
         emit Sealed(id, msg.sender, commitment);
     }
 
@@ -259,7 +273,7 @@ contract FreezeGame {
         e.revealed = true;
         e.predictionBps = predictionBps;
         s.reveals += 1;
-        stats[msg.sender].revealed += 1;
+        if (!p.replay) stats[msg.sender].revealed += 1;
         emit Revealed(id, msg.sender, predictionBps);
         if (s.status == Status.Resolved) _score(id, msg.sender);
     }
@@ -285,9 +299,11 @@ contract FreezeGame {
         uint80 expected = p.anchor.roundId + 1;
         if (thaw.roundId != expected) revert NotFirstPostFreezeRound(expected, thaw.roundId);
         if (thaw.updatedAt <= p.anchor.updatedAt) revert ThawNotAfterAnchor();
-        if (thaw.answer <= 0) revert BadAnswer();
+        if (thaw.answer <= 0 || thaw.answer > MAX_ANSWER) revert BadAnswer();
+        if (thaw.startedAt > thaw.updatedAt) revert BadParams("thawTime");
+        if (thaw.sourceBlock < p.anchor.sourceBlock) revert BadParams("thawSourceBlock");
         if (thawEvidenceHash == bytes32(0)) revert BadParams("thawEvidence");
-        if (!p.replay && thaw.updatedAt > block.timestamp) revert ThawFromFuture();
+        if (thaw.updatedAt > block.timestamp) revert ThawFromFuture();
 
         s.thaw = thaw;
         s.thawEvidenceHash = thawEvidenceHash;
@@ -299,24 +315,15 @@ contract FreezeGame {
             return;
         }
 
-        int256 delta = thaw.answer - p.anchor.answer;
-        int32 actual = int32((delta * 10_000) / p.anchor.answer); // truncates toward zero
+        // Both answers are in (0, 2^128], so this cannot overflow int256.
+        int256 move = ((thaw.answer - p.anchor.answer) * 10_000) / p.anchor.answer; // truncates toward zero
+        if (move > type(int32).max || move < type(int32).min) revert BadParams("moveOutOfRange");
+        int32 actual = int32(move);
         s.actualBps = actual;
         s.status = Status.Resolved;
         emit Resolved(
             id, thaw.roundId, thaw.answer, thaw.startedAt, thaw.updatedAt, thaw.sourceBlock, thawEvidenceHash, actual
         );
-    }
-
-    /// @notice The relayer may cancel only for a source-feed phase change (anchor.roundId + 1
-    /// can then never exist). It cannot cancel to dodge an inconvenient result.
-    function cancelPhaseChanged(uint256 id) external onlyRelayer {
-        _round(id);
-        RoundState storage s = _state[id];
-        if (s.status != Status.Open) revert WrongStatus(s.status);
-        s.status = Status.Cancelled;
-        s.cancelReason = CancelReason.SourceFeedPhaseChanged;
-        emit Cancelled(id, CancelReason.SourceFeedPhaseChanged);
     }
 
     /// @notice Anyone can cancel a round whose resolution evidence never arrived in time.
@@ -363,10 +370,11 @@ contract FreezeGame {
         (uint32 err, uint16 pts) = pointsFor(e.predictionBps, _state[id].actualBps);
         e.scored = true;
         e.points = pts;
+        emit Scored(id, player, e.predictionBps, err, pts);
+        if (_params[id].replay) return;
         PlayerStats storage st = stats[player];
         st.scored += 1;
         st.totalPoints += pts;
         if (err <= BULLSEYE_BPS) st.bullseyes += 1;
-        emit Scored(id, player, e.predictionBps, err, pts);
     }
 }

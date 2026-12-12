@@ -1,0 +1,77 @@
+{
+ "note": "Hashes of every file under evidence/. keccak256 matches the evidence hashes stored onchain for anchor/thaw files.",
+ "files": {
+  "evidence/browser/REPORT.md": {
+   "sha256": "5e99c0fa10b5675172b5c71ff55841665933dabcc9955a1a06303c905dec151d",
+   "bytes": 4235
+  },
+  "evidence/browser/desktop-1-initial.png": {
+   "sha256": "9da05934b76a85a256540419d00ed952d7b16f50d91ce67dc8ff9fb40b042d59",
+   "bytes": 368374
+  },
+  "evidence/browser/mobile-2-sealed.png": {
+   "sha256": "5709f5f0884a00f959f13298affdd3cfb6003812a12ffd7f251c33f54e6bf69c",
+   "bytes": 753243
+  },
+  "evidence/browser/mobile-4-thawed-tile.png": {
+   "sha256": "0d92c53e335f7359defe9027dff681fe39b86d967c192a88a9658f6c499b5d9c",
+   "bytes": 134047
+  },
+  "evidence/browser/rpcfail.png": {
+   "sha256": "990f8710bdce6bf2455d2b879069d31f6c20611d30ac4d01e5688da49c3c6734",
+   "bytes": 166773
+  },
+  "evidence/browser/run.mjs": {
+   "sha256": "cc047ebc54865679839461491001d2804518db9dd9ef23ee8416f81efa656046",
+   "bytes": 7956
+  },
+  "evidence/browser/run2.mjs": {
+   "sha256": "728a116ee32f60c47b119b881ebbfd4ef7e4ce379768547d62be54d3758e4f9a",
+   "bytes": 9417
+  },
+  "evidence/browser/stand-D-sealed.png": {
+   "sha256": "62d35d576d73a0be6b07148b778f76de16638a3c302d9fe053d2f16a8d6cdf8a",
+   "bytes": 445779
+  },
+  "evidence/browser/stand-F-recovered.png": {
+   "sha256": "4bf970296b0e6240eaf9f5e43fda231bb6d9ab8bb95fb30a804bf41f8aa9c396",
+   "bytes": 447206
+  },
+  "evidence/browser/stand.sh": {
+   "sha256": "05ca1a40dd00f95a7a098c52c27703486e235208cf44f549f3aaf28ef97cf4be",
+   "bytes": 2534
+  },
+  "evidence/live/nvda-anchor-2514.json": {
+   "sha256": "e3fe715451ef4e3982ca9399a0876140fb1dc755a1a467924e033d542d3eec67",
+   "bytes": 687,
+   "keccak256_as_relay_hashes": "0x330caae49b624f9fc8fd12cb2487ef417c15afc2261decb378b5eb1c3616bf04"
+  },
+  "evidence/nvda-freezes.json": {
+   "sha256": "81dc994275fd4ba9732418bff5c2924232abf8972607425f98043d678cce276d",
+   "bytes": 5499,
+   "keccak256_as_relay_hashes": "0xa755ef1998ba5a353e9b01c31a3949c14a808cd3dbc05e4f14e9b68826214b75"
+  },
+  "evidence/replay/nvda-2026-12-04-anchor.json": {
+   "sha256": "4ec3623dc5fe8d8c177566fcd534dec09bee5bc38b27c6395318dc2a8a462412",
+   "bytes": 375,
+   "keccak256_as_relay_hashes": "0x3f1f34dec702edb48de2fc01c26208367e7b038a6ff1370d2e3938323490263c"
+  },
+  "evidence/replay/nvda-2026-12-04-thaw.json": {
+   "sha256": "31ed2604afcf2875bf07955abfea624f79db75c57d36fa78c4fac7135fb3f9a6",
+   "bytes": 390,
+   "keccak256_as_relay_hashes": "0x6456eaf51a567bbf4315a0643407c1fd55321505db074dab0383d8185061bfc8"
+  },
+  "evidence/review/FIXES.md": {
+   "sha256": "e0886c7194af58389ff806d1648869497772a13099198b953b53e8c40ece4eb8",
+   "bytes": 3605
+  },
+  "evidence/review/codex-adversarial.t.sol.txt": {
+   "sha256": "ab0b76d7333f0a6b4e6def7e9a5f3542348c26585139b06cb118601db145dc23",
+   "bytes": 8601
+  },
+  "evidence/review/codex-review-2026-12-12.md": {
+   "sha256": "40ce96dc5f7842679f7b9b0d0ce5e5048e6256df70b52dc6d4eeb947c119e310",
+   "bytes": 17972
+  }
+ }
+}
