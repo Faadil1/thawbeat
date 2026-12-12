@@ -1,4 +1,8 @@
-# Thawbeat release checklist (nothing here has been executed; each step needs the owner's go-ahead)
+# Thawbeat release checklist
+
+**Executed 2026-12-12 with owner authorization:** GitHub https://github.com/Faadil1/thawbeat (public) · Sourcify exact
+match https://repo.sourcify.dev/84532/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3 · Vercel (Hobby) https://thawbeat.vercel.app.
+Public-URL validation: `evidence/release/public/PUBLIC-RELEASE.md`. Not done: X post, hackathon form.
 
 State at preparation (2026-12-12): local repo only, no remote. FreezeGame is deployed on Base Sepolia at
 `0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3`; live round #1 open, historical replay #2 resolved.

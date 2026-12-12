@@ -2,6 +2,8 @@
 
 **When Wall Street sleeps, we play.**
 
+Play: **https://thawbeat.vercel.app** · Contract: [`0x539b…7Dc3` on Base Sepolia](https://sepolia.basescan.org/address/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3) ([verified source](https://repo.sourcify.dev/84532/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3))
+
 Every weekend, the onchain prices of tokenized stocks on Base stop moving. Thawbeat turns that silence into a
 shared ritual in two phases, **The Freeze** and **The Thaw**: predict where a frozen stock price will wake up, seal your guess, and see how you compare with
 everyone else when the price feed resumes.

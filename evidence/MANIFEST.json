@@ -108,6 +108,83 @@
    "sha256": "0b42786abbcec142efbc497773556317a63fea9aaaeec95aeb2e82972ba0a3af",
    "bytes": 802575
   },
+  "evidence/release/public/PUBLIC-RELEASE.md": {
+   "sha256": "8db07558bf43b3ccaf2fb0182b06e7dc2725b906ea156af4e397c596409438f9",
+   "bytes": 4724
+  },
+  "evidence/release/public/desktop-01-first-screen.png": {
+   "sha256": "989c21025cb514d775c8177f1dffd5ecd78c596af7874e669c371d901203feda",
+   "bytes": 235481
+  },
+  "evidence/release/public/desktop-01b-after-thaw-link.png": {
+   "sha256": "54a4981941a12227a138879b4c9feff04bd58f9f9abd6c302432ef501d4f2b8c",
+   "bytes": 166286
+  },
+  "evidence/release/public/desktop-02-guest-draft-vs-onchain.png": {
+   "sha256": "4d53d2b1c863f2a44fa654ea2bcc4832d01afeb82918baee4a7a616f1272b754",
+   "bytes": 57483
+  },
+  "evidence/release/public/desktop-03-replay-before-thaw.png": {
+   "sha256": "4a814985ed1a6b2da941d8de312d070c3edf6905652896d0ac8aab6cd8b1fcad",
+   "bytes": 151932
+  },
+  "evidence/release/public/desktop-04-thaw-in-progress.png": {
+   "sha256": "7fd263d694c0c1d6426499eac24b1d3f531b01fcd722b305d64c2bc6f2932afb",
+   "bytes": 121836
+  },
+  "evidence/release/public/desktop-05-thawed-with-onchain-evidence.png": {
+   "sha256": "5459d0effdd916847aedb67ea0aa0a215e026027cefb084b3f3a0c57fd30d035",
+   "bytes": 119962
+  },
+  "evidence/release/public/desktop-06-full-page.png": {
+   "sha256": "604abfda407c5ccc999f7df4d7a5f7b811459690b7adcd06903b3377d752eb6f",
+   "bytes": 407140
+  },
+  "evidence/release/public/desktop-07-wallet-declined.png": {
+   "sha256": "5e733bc67aaa75893cd7b504d259210ed3ab8802dc2474992a612d9738100337",
+   "bytes": 53695
+  },
+  "evidence/release/public/mobile-01-first-screen.png": {
+   "sha256": "db2563b318bd2b6aa3988087e1df03d2c948fe3f780148864c12e627b91d7e25",
+   "bytes": 364333
+  },
+  "evidence/release/public/mobile-01b-after-thaw-link.png": {
+   "sha256": "521cf9560a5f221abb9667bbe13fc9df878950d562abaee080ac614f162ac078",
+   "bytes": 281177
+  },
+  "evidence/release/public/mobile-02-guest-draft-vs-onchain.png": {
+   "sha256": "8799cd4796d1c0882ba11da8241b9e0ff2fdd7c45356e1cf82c259a67cca8b98",
+   "bytes": 171950
+  },
+  "evidence/release/public/mobile-03-replay-before-thaw.png": {
+   "sha256": "20027a4c43fbc743028d437c6ba0dc50e5023211511ab69851ff02c143990a1e",
+   "bytes": 280178
+  },
+  "evidence/release/public/mobile-04-thaw-in-progress.png": {
+   "sha256": "669b52de3dedf3171633942ef61d2dfb06ac3b133b4706ea96ba8385d5d3c805",
+   "bytes": 179347
+  },
+  "evidence/release/public/mobile-05-thawed-with-onchain-evidence.png": {
+   "sha256": "155659c6b3c8e5bbeaa4e72bc274fb1e4c9e15d16275c65f292f8237326d2f90",
+   "bytes": 296186
+  },
+  "evidence/release/public/mobile-06-full-page.png": {
+   "sha256": "7768499da725462a02e7678d3b0db067807afab37b74de6fb7a94c022ffdb45b",
+   "bytes": 820583
+  },
+  "evidence/release/public/mobile-07-wallet-declined.png": {
+   "sha256": "08de5895a88df11ed7551d2d6b02e34c0ce0c706e9de1d2339a5ff9f973a278b",
+   "bytes": 160036
+  },
+  "evidence/release/public/public-observations.json": {
+   "sha256": "eb42622601eb044f92bdc3f6a6d8c9b88fb41fc2820dab3dcb6cb858a441473d",
+   "bytes": 5473,
+   "keccak256": "0x4245cddb216357126854b70c2d6cab7a6aedb09b5e245971c202f0c346eba22f"
+  },
+  "evidence/release/public/run-public.mjs": {
+   "sha256": "6156a5d3dfdb7a6415951672c05054e3252d1a49b5c9f147dda107b56a31f07e",
+   "bytes": 7536
+  },
   "evidence/release/run-final.mjs": {
    "sha256": "811baa549b472f3503c4dcdc18d294575481cefde0c1aefd93caf22c3692e9b5",
    "bytes": 5302

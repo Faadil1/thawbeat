@@ -1,7 +1,9 @@
 # Thawbeat: submission pack (drafts for the owner)
 
-Everything in this file is a draft. Nothing here has been posted or submitted. Fill in the `‹…›` blanks from
-`deployments/base-sepolia.env` after deployment.
+Everything in this file is a draft. Nothing here has been posted or submitted.
+
+**Public links:** app https://thawbeat.vercel.app · repo https://github.com/Faadil1/thawbeat · verified source
+https://repo.sourcify.dev/84532/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3 (Sourcify exact match).
 
 ## One-liner
 
@@ -21,9 +23,9 @@ No money, no token, no trading.
 | Builder demo seal / reveal | https://sepolia.basescan.org/tx/0x84c10e4d5f979b8d69d648aabd1f39e9f3e742b09e5994d475b260ee29cc6d8f / https://sepolia.basescan.org/tx/0x84f15f2f876639d7d4874a1904704a98d1c49e98a414605db277e3867582785f, from the relayer wallet (`0x6B07…C052`), +2.00% → 983 points; a builder demonstration, not a user. Player stats stay 0 (replays are isolated) |
 | Source feed (Base mainnet) | https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513 ("Coinbase NVDA") |
 
-## Frontend hosting (needs owner authorization)
+## Frontend hosting (deployed)
 
-See `RELEASE.md` §3. Vercel, project root `web`, config in `web/vercel.json`, public build settings in
+Live at https://thawbeat.vercel.app (Vercel Hobby, free). See `RELEASE.md` §3. Vercel, project root `web`, config in `web/vercel.json`, public build settings in
 `web/.env.production`. Static only: no server, no secrets. The default `npm run build` output was tested in real
 Chromium against the deployed contract on desktop and mobile (`evidence/release/`).
 
@@ -52,7 +54,7 @@ Do not show or say: any outcome for this weekend's live round, user counts, or t
 > No money. No token. Live round open now on Base Sepolia.
 >
 > Built for #StocksMaxxing @buildonbase
-> ‹hosted URL› · ‹repo URL›
+> https://thawbeat.vercel.app · https://github.com/Faadil1/thawbeat
 
 ## Form answers (draft)
 
@@ -76,4 +78,4 @@ Do not show or say: any outcome for this weekend's live round, user counts, or t
   demo shows the open live round plus a labelled historical replay. There are no users or traction to claim. An
   independent Codex source review with adversarial tests was run and every finding addressed; this is not an audit.
 - **Built during the season:** Yes. Everything was built Dec 12, 2026, informed by Dec 2–4 research.
-- **Repo / demo / post:** ‹repo URL› · ‹hosted URL› · ‹X post URL›
+- **Repo / demo / post:** https://github.com/Faadil1/thawbeat · https://thawbeat.vercel.app · ‹X post URL, after posting›
