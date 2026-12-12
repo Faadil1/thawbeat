@@ -7,3 +7,4 @@ web/dist/
 *.key
 keystore*
 deployments/*.local.json
+__pycache__/
