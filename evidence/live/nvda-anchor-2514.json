@@ -1,0 +1,24 @@
+{
+ "anchorAgeSeconds": 20529,
+ "anchorState": "FROZEN_SCHEDULED_CLOSURE",
+ "decimals": 8,
+ "description": "Coinbase NVDA",
+ "feed": "0x04689a41629776563E6822F76f2e57D148d28513",
+ "kind": "anchor",
+ "latestRound": {
+  "answer": "12797880785",
+  "roundId": "36893488147419105746",
+  "startedAt": 1797023415,
+  "updatedAt": 1797023428
+ },
+ "nextRoundExists": false,
+ "readAtUtc": "2026-12-12T02:52:37+00:00",
+ "readBy": "the-freeze relay/relay.py",
+ "rpc": "https://mainnet.base.org",
+ "sourceBlock": 69267908,
+ "sourceBlockTimestamp": 1797043957,
+ "sourceChainId": 8453,
+ "symbol": "NVDAc",
+ "token": "0xb20000000000000000000078ee7ce2fE4908108C",
+ "tokenPendingMultiplierEffectiveAt": 0
+}

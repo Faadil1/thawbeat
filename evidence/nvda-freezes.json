@@ -1,0 +1,256 @@
+{
+ "chainId": 8453,
+ "feed": "0x04689a41629776563E6822F76f2e57D148d28513",
+ "readAtBlock": 69266037,
+ "gapThresholdHours": 12,
+ "latest": {
+  "roundId": "36893488147419105746",
+  "aggregatorRound": 2514,
+  "phaseId": 2,
+  "answer": "12797880785",
+  "startedAt": 1797023415,
+  "updatedAt": 1797023428
+ },
+ "boundaries": [
+  {
+   "anchor": {
+    "roundId": "36893488147419103311",
+    "aggregatorRound": 79,
+    "phaseId": 2,
+    "answer": "22461070000",
+    "startedAt": 1786732119,
+    "updatedAt": 1786732133
+   },
+   "thaw": {
+    "roundId": "36893488147419103312",
+    "aggregatorRound": 80,
+    "phaseId": 2,
+    "answer": "22502999999",
+    "startedAt": 1786924810,
+    "updatedAt": 1786924825
+   },
+   "gapHours": 53.53,
+   "moveBps": 18
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419103392",
+    "aggregatorRound": 160,
+    "phaseId": 2,
+    "answer": "21366860000",
+    "startedAt": 1787689515,
+    "updatedAt": 1787689529
+   },
+   "thaw": {
+    "roundId": "36893488147419103393",
+    "aggregatorRound": 161,
+    "phaseId": 2,
+    "answer": "21256165000",
+    "startedAt": 1787744806,
+    "updatedAt": 1787744821
+   },
+   "gapHours": 15.36,
+   "moveBps": -51
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419103509",
+    "aggregatorRound": 277,
+    "phaseId": 2,
+    "answer": "21765350000",
+    "startedAt": 1788289771,
+    "updatedAt": 1788289785
+   },
+   "thaw": {
+    "roundId": "36893488147419103510",
+    "aggregatorRound": 278,
+    "phaseId": 2,
+    "answer": "21653440000",
+    "startedAt": 1788339270,
+    "updatedAt": 1788339285
+   },
+   "gapHours": 13.75,
+   "moveBps": -51
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419103592",
+    "aggregatorRound": 360,
+    "phaseId": 2,
+    "answer": "21195000000",
+    "startedAt": 1789418313,
+    "updatedAt": 1789418327
+   },
+   "thaw": {
+    "roundId": "36893488147419103593",
+    "aggregatorRound": 361,
+    "phaseId": 2,
+    "answer": "21302895000",
+    "startedAt": 1789478737,
+    "updatedAt": 1789478753
+   },
+   "gapHours": 16.79,
+   "moveBps": 50
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419103706",
+    "aggregatorRound": 474,
+    "phaseId": 2,
+    "answer": "23141942273",
+    "startedAt": 1790876565,
+    "updatedAt": 1790876579
+   },
+   "thaw": {
+    "roundId": "36893488147419103707",
+    "aggregatorRound": 475,
+    "phaseId": 2,
+    "answer": "23259505481",
+    "startedAt": 1790928167,
+    "updatedAt": 1790928181
+   },
+   "gapHours": 14.33,
+   "moveBps": 50
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419103959",
+    "aggregatorRound": 727,
+    "phaseId": 2,
+    "answer": "20445742660",
+    "startedAt": 1793389847,
+    "updatedAt": 1793389863
+   },
+   "thaw": {
+    "roundId": "36893488147419103960",
+    "aggregatorRound": 728,
+    "phaseId": 2,
+    "answer": "20630647918",
+    "startedAt": 1793581224,
+    "updatedAt": 1793581239
+   },
+   "gapHours": 53.16,
+   "moveBps": 90
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419104163",
+    "aggregatorRound": 931,
+    "phaseId": 2,
+    "answer": "18796606001",
+    "startedAt": 1794001143,
+    "updatedAt": 1794001156
+   },
+   "thaw": {
+    "roundId": "36893488147419104164",
+    "aggregatorRound": 932,
+    "phaseId": 2,
+    "answer": "18303263669",
+    "startedAt": 1794186020,
+    "updatedAt": 1794186033
+   },
+   "gapHours": 51.35,
+   "moveBps": -262
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419104528",
+    "aggregatorRound": 1296,
+    "phaseId": 2,
+    "answer": "16076543559",
+    "startedAt": 1794612970,
+    "updatedAt": 1794612983
+   },
+   "thaw": {
+    "roundId": "36893488147419104529",
+    "aggregatorRound": 1297,
+    "phaseId": 2,
+    "answer": "16486245491",
+    "startedAt": 1794790808,
+    "updatedAt": 1794790821
+   },
+   "gapHours": 49.4,
+   "moveBps": 254
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419104856",
+    "aggregatorRound": 1624,
+    "phaseId": 2,
+    "answer": "12982480034",
+    "startedAt": 1795218147,
+    "updatedAt": 1795218160
+   },
+   "thaw": {
+    "roundId": "36893488147419104857",
+    "aggregatorRound": 1625,
+    "phaseId": 2,
+    "answer": "13345746842",
+    "startedAt": 1795395628,
+    "updatedAt": 1795395641
+   },
+   "gapHours": 49.3,
+   "moveBps": 279
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419105151",
+    "aggregatorRound": 1919,
+    "phaseId": 2,
+    "answer": "15153047041",
+    "startedAt": 1795652263,
+    "updatedAt": 1795652276
+   },
+   "thaw": {
+    "roundId": "36893488147419105152",
+    "aggregatorRound": 1920,
+    "phaseId": 2,
+    "answer": "15128122234",
+    "startedAt": 1795741228,
+    "updatedAt": 1795741241
+   },
+   "gapHours": 24.71,
+   "moveBps": -16
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419105210",
+    "aggregatorRound": 1978,
+    "phaseId": 2,
+    "answer": "14961143864",
+    "startedAt": 1795804503,
+    "updatedAt": 1795804516
+   },
+   "thaw": {
+    "roundId": "36893488147419105211",
+    "aggregatorRound": 1979,
+    "phaseId": 2,
+    "answer": "15153214224",
+    "startedAt": 1796000431,
+    "updatedAt": 1796000445
+   },
+   "gapHours": 54.42,
+   "moveBps": 128
+  },
+  {
+   "anchor": {
+    "roundId": "36893488147419105462",
+    "aggregatorRound": 2230,
+    "phaseId": 2,
+    "answer": "13407948788",
+    "startedAt": 1796425295,
+    "updatedAt": 1796425308
+   },
+   "thaw": {
+    "roundId": "36893488147419105463",
+    "aggregatorRound": 2231,
+    "phaseId": 2,
+    "answer": "13699588251",
+    "startedAt": 1796605208,
+    "updatedAt": 1796605224
+   },
+   "gapHours": 49.98,
+   "moveBps": 217
+  }
+ ]
+}
