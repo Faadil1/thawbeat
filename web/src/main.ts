@@ -112,6 +112,7 @@ const sealKey = (id: bigint, a: string) => `freeze:seal:${GAME_ADDRESS}:${id}:${
 
 function updateGuessPrice() {
   const bps = Number(guess.value);
+  guess.setAttribute("aria-valuetext", spoken(bps));
   $("guess-out").textContent = formatBps(bps).replace(/(\.\d)\d%$/, "$1%");
   if (live) {
     const implied = (live.answer * BigInt(10_000 + bps)) / 10_000n;
@@ -119,6 +120,7 @@ function updateGuessPrice() {
   }
 }
 guess.addEventListener("input", updateGuessPrice);
+const spoken = (bps: number) => (bps === 0 ? "no change" : `${bps > 0 ? "up" : "down"} ${(Math.abs(bps) / 100).toFixed(1)} percent`);
 
 function updateSealAvailability() {
   const btn = $<HTMLButtonElement>("seal-btn");
@@ -133,6 +135,15 @@ $("seal-btn").addEventListener("click", () => {
   const bps = Number(guess.value);
   localStorage.setItem(draftKey(), JSON.stringify({ bps, at: now() }));
   showSealed(bps);
+  $("sealed").focus();
+});
+
+$("unseal-btn").addEventListener("click", () => {
+  localStorage.removeItem(draftKey());
+  $("sealed").hidden = true;
+  $("seal-btn").hidden = false;
+  guess.disabled = false;
+  guess.focus();
 });
 
 function showSealed(bps: number) {
@@ -242,6 +253,7 @@ $("rp-anchor-price").textContent = usd(A, DEC);
 $("rp-price").textContent = usd(A, DEC);
 rpGuess.addEventListener("input", () => {
   $("rp-out").textContent = formatBps(Number(rpGuess.value)).replace(/(\.\d)\d%$/, "$1%");
+  rpGuess.setAttribute("aria-valuetext", spoken(Number(rpGuess.value)));
 });
 
 $("thaw-btn").addEventListener("click", () => {
@@ -252,7 +264,7 @@ $("thaw-btn").addEventListener("click", () => {
     tile.classList.add("frozen");
     $("rp-price").textContent = usd(A, DEC);
     $("rp-badge").textContent = "Frozen 50h · Dec 4–7";
-    $("rp-result").hidden = true;
+    $("rp-result").innerHTML = "";
     rpGuess.disabled = false;
     btn.textContent = "Thaw it";
     return;
@@ -283,7 +295,6 @@ function showReplayResult() {
   const mine = Number(rpGuess.value);
   const { errorBps, points } = pointsFor(mine, ACTUAL);
   const el = $("rp-result");
-  el.hidden = false;
   el.innerHTML =
     `<p class="big">${formatBps(ACTUAL)}</p>` +
     `<p>It woke up at ${usd(T, DEC)} on the first update after the freeze.</p>` +
@@ -333,7 +344,7 @@ function histogram(values: number[], truth: number): string {
   const bars = buckets
     .map((n, i) => `<span class="${i === idx(truth) ? "truth" : ""}" style="height:${(n / max) * 100}%" title="${i - 10}%: ${n}"></span>`)
     .join("");
-  return `<div class="dist" role="img" aria-label="Distribution of revealed guesses from -10% to +10%; the highlighted bar is where it actually woke up">${bars}</div><div class="scale"><span>−10%</span><span>truth in orange</span><span>+10%</span></div>`;
+  return `<div class="dist" role="img" aria-label="Distribution of revealed guesses from -10% to +10%; the highlighted bar is where it actually woke up">${bars}</div><div class="scale"><span>−10%</span><span>orange bar = actual ${formatBps(truth)}</span><span>+10%</span></div>`;
 }
 
 // ------------------------------------------------------------------ boot

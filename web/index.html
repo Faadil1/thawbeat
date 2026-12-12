@@ -17,7 +17,7 @@
 
       <section class="stage" aria-labelledby="live-title">
         <h2 id="live-title" class="sr-only">This weekend's frozen price</h2>
-        <div id="live-tile" class="tile is-loading" aria-live="polite">
+        <div id="live-tile" class="tile is-loading">
           <div class="frost" aria-hidden="true"></div>
           <div class="tile-body">
             <div class="tile-top">
@@ -25,7 +25,7 @@
               <span class="badge" id="live-badge">Reading the price…</span>
             </div>
             <p class="price" id="live-price">—</p>
-            <p class="tile-line" id="live-line">&nbsp;</p>
+            <p class="tile-line" id="live-line" role="status">&nbsp;</p>
             <p class="tile-meta" id="live-meta">&nbsp;</p>
           </div>
         </div>
@@ -44,14 +44,14 @@
         <div class="guess">
           <output id="guess-out" for="guess" class="guess-out">+0.0%</output>
           <p class="guess-price" id="guess-price">&nbsp;</p>
-          <input id="guess" type="range" min="-1000" max="1000" step="10" value="0" aria-describedby="guess-help" />
+          <input id="guess" type="range" min="-1000" max="1000" step="10" value="0" aria-label="Your guess: price change when it wakes up" aria-valuetext="no change" aria-describedby="guess-help" />
           <div class="scale" aria-hidden="true"><span>−10%</span><span>no change</span><span>+10%</span></div>
           <p id="guess-help" class="help">Drag to pick how much the price will have moved when it first updates again.</p>
         </div>
         <button id="seal-btn" class="primary">Seal my guess</button>
-        <div id="sealed" class="sealed" hidden>
+        <div id="sealed" class="sealed" hidden tabindex="-1">
           <div class="ice-card" aria-hidden="true"><span id="sealed-value"></span></div>
-          <p class="draft-label"><strong>Sealed on this device only.</strong> It's a draft, not on any blockchain yet.</p>
+          <p class="draft-label"><strong>Sealed on this device only.</strong> It's a draft, not on any blockchain yet. <button id="unseal-btn" class="link">Change my draft</button></p>
           <div class="onchain" id="onchain"></div>
           <button id="challenge-btn" class="ghost">Challenge a friend</button>
           <p id="challenge-msg" class="help" role="status"></p>
@@ -79,10 +79,10 @@
         </div>
         <div class="guess compact">
           <output id="rp-out" for="rp-guess" class="guess-out">+0.0%</output>
-          <input id="rp-guess" type="range" min="-1000" max="1000" step="10" value="0" aria-label="Your replay guess" />
+          <input id="rp-guess" type="range" min="-1000" max="1000" step="10" value="0" aria-label="Your replay guess: price change when it woke up" aria-valuetext="no change" />
         </div>
         <button id="thaw-btn" class="primary">Thaw it</button>
-        <div id="rp-result" class="result" hidden aria-live="polite"></div>
+        <div id="rp-result" class="result" role="status"></div>
         <div id="rp-onchain" class="help"></div>
       </section>
 

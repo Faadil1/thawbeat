@@ -103,3 +103,5 @@ a { color: var(--ice); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+.link { background: none; border: 0; padding: 0; color: var(--ice); text-decoration: underline; font-size: inherit; }
+.sealed:focus { outline: none; }
