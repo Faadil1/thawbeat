@@ -1,0 +1,165 @@
+{
+  "desktop": {
+    "rpOnchain": "This replay was also played on Base Sepolia as round #2 (marked replay onchain), resolved, settled at +2.17%.\n\n1 revealed guess onchain (1 from the builder's labelled demo wallets):\n\n−10%\nhighlighted = woke up +2.17% · height = guesses\n+10%",
+    "chartLabel": "highlighted = woke up +2.17% · height = guesses",
+    "rpOnchainLinks": [
+      "https://sepolia.basescan.org/address/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3"
+    ],
+    "aboveFold": [
+      {
+        "id": "H1",
+        "bottom": 161,
+        "visible": true
+      },
+      {
+        "id": "live-price",
+        "bottom": 516,
+        "visible": true
+      },
+      {
+        "id": "guess",
+        "bottom": 916,
+        "visible": false
+      },
+      {
+        "id": "seal-btn",
+        "bottom": 1082,
+        "visible": false
+      }
+    ],
+    "wordmark": "THAWBEAT",
+    "title": "Thawbeat: when Wall Street sleeps, we play",
+    "jump": {
+      "text": "Try last weekend's thaw ↓",
+      "h": 36,
+      "visible": true
+    },
+    "jumpLanded": {
+      "top": 0,
+      "inView": true,
+      "hash": "#replay"
+    },
+    "slider": {
+      "out": "-1.2%",
+      "price": "≈ $126.44 when it wakes",
+      "valuetext": "down 1.2 percent"
+    },
+    "draft": {
+      "sealed": "-1.20%",
+      "onchainBox": "Make it official: seal it on Base Sepolia, a free test network. Sealing closes Sun, 5:59 PM EST.\n\nNeeds a browser wallet with a little Base Sepolia test ETH (free from a faucet)."
+    },
+    "replayResult": "+2.17%\n\nIt woke up at $137.00 on the first update after the freeze.\n\nYou said +2.00%. Off by 0.17%. 983 points.",
+    "overflow": 0,
+    "minFont": {
+      "px": 12,
+      "where": "P: THAWBEAT"
+    },
+    "tapTargets": [
+      {
+        "el": "A:",
+        "h": 14
+      },
+      {
+        "el": "A:round #2",
+        "h": 16
+      }
+    ],
+    "getLogs": [
+      {
+        "host": "base-sepolia-rpc.publicnode.com",
+        "status": 200,
+        "n": 0
+      }
+    ],
+    "errors": []
+  },
+  "mobile": {
+    "rpOnchain": "This replay was also played on Base Sepolia as round #2 (marked replay onchain), resolved, settled at +2.17%.\n\n1 revealed guess onchain (1 from the builder's labelled demo wallets):\n\n−10%\nhighlighted = woke up +2.17% · height = guesses\n+10%",
+    "chartLabel": "highlighted = woke up +2.17% · height = guesses",
+    "rpOnchainLinks": [
+      "https://sepolia.basescan.org/address/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3"
+    ],
+    "aboveFold": [
+      {
+        "id": "H1",
+        "bottom": 135,
+        "visible": true
+      },
+      {
+        "id": "live-price",
+        "bottom": 488,
+        "visible": true
+      },
+      {
+        "id": "guess",
+        "bottom": 931,
+        "visible": false
+      },
+      {
+        "id": "seal-btn",
+        "bottom": 1098,
+        "visible": false
+      }
+    ],
+    "wordmark": "THAWBEAT",
+    "title": "Thawbeat: when Wall Street sleeps, we play",
+    "jump": {
+      "text": "Try last weekend's thaw ↓",
+      "h": 36,
+      "visible": true
+    },
+    "jumpLanded": {
+      "top": 0,
+      "inView": true,
+      "hash": "#replay"
+    },
+    "slider": {
+      "out": "-1.2%",
+      "price": "≈ $126.44 when it wakes",
+      "valuetext": "down 1.2 percent"
+    },
+    "draft": {
+      "sealed": "-1.20%",
+      "onchainBox": "Make it official: seal it on Base Sepolia, a free test network. Sealing closes Sun, 5:59 PM EST.\n\nNeeds a browser wallet with a little Base Sepolia test ETH (free from a faucet)."
+    },
+    "replayResult": "+2.17%\n\nIt woke up at $137.00 on the first update after the freeze.\n\nYou said +2.00%. Off by 0.17%. 983 points.",
+    "overflow": 0,
+    "minFont": {
+      "px": 12,
+      "where": "P: THAWBEAT"
+    },
+    "tapTargets": [
+      {
+        "el": "A:",
+        "h": 14
+      },
+      {
+        "el": "A:round #2",
+        "h": 16
+      }
+    ],
+    "getLogs": [
+      {
+        "host": "base-sepolia-rpc.publicnode.com",
+        "status": 200,
+        "n": 0
+      }
+    ],
+    "errors": []
+  },
+  "keyboardOrder": [
+    "A:Try last weekend's",
+    "SUMMARY:What is this price",
+    "guess",
+    "seal-btn:Seal my guess",
+    "rp-guess",
+    "thaw-btn:Thaw it",
+    "SUMMARY:How it stays fair",
+    "BODY:THAWBEAT\n\nWhen Wal",
+    "A:Try last weekend's",
+    "SUMMARY:What is this price",
+    "guess",
+    "seal-btn:Seal my guess"
+  ],
+  "reducedMotionResultMs": 75
+}

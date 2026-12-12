@@ -1,12 +1,12 @@
-# The Freeze: submission pack (drafts for the owner)
+# Thawbeat: submission pack (drafts for the owner)
 
 Everything in this file is a draft. Nothing here has been posted or submitted. Fill in the `‹…›` blanks from
 `deployments/base-sepolia.env` after deployment.
 
 ## One-liner
 
-**The Freeze: when Wall Street sleeps, we play.** Every weekend, tokenized-stock prices on Base stop moving. Seal a
-guess for where the frozen price wakes up, challenge a friend, and let the first post-freeze Chainlink round decide.
+**Thawbeat: when Wall Street sleeps, we play.** Every weekend, tokenized-stock prices on Base stop moving. During The
+Freeze, seal a guess for where the frozen price wakes up, challenge a friend, and let The Thaw, the first post-freeze Chainlink round, decide.
 No money, no token, no trading.
 
 ## Deployment facts (fill after `scripts/sepolia.sh`)
@@ -33,12 +33,12 @@ Record the page at phone width or a narrow desktop window. Captions on. Calm voi
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0:00–0:08 | Page opens on the frozen NVDA tile: **$127.98 · Frozen · market closed**. Hold still. | "Every weekend, Wall Street goes to sleep, and NVIDIA's price on Base freezes. Right now it's stuck at a hundred twenty-seven ninety-eight." |
-| 0:08–0:20 | Drag the slider slowly to −1.2%. The implied price follows ("≈ $126.44 when it wakes"). Tap **Seal my guess**: the number frosts over. | "The Freeze is a game about one question: where will it wake up? Pick your move, and seal it. No money, no wallet needed." |
+| 0:00–0:08 | Page opens: **THAWBEAT**, "When Wall Street sleeps, we play.", and the frozen NVDA tile **$127.98 · Frozen · market closed**. Hold still. | "Every weekend, Wall Street goes to sleep, and NVIDIA's price on Base freezes. Right now it's stuck at a hundred twenty-seven ninety-eight." |
+| 0:08–0:20 | Drag the slider slowly to −1.2%. The implied price follows ("≈ $126.44 when it wakes"). Tap **Seal my guess**: the number frosts over. | "Thawbeat is a game about one question: where will it wake up? This is The Freeze: pick your move and seal it. No money, no wallet needed." |
 | 0:20–0:28 | Tap **Challenge a friend**. Show the copied message: no number in it. | "Then dare a friend. They can't see your guess, and you can't see theirs." |
-| 0:28–0:50 | Scroll to **Historical replay · real recorded data · not live**. Set +2%. Tap **Thaw it**: cracks run across the ice, $134.08 turns into an orange **$137.00**, then "+2.17% … 983 points". Let it breathe for a second. | "This is the moment. Here's last weekend's real freeze, replayed. I said up two percent… it woke up at a hundred thirty-seven. Off by point one seven. Nine hundred eighty-three points." |
+| 0:28–0:50 | Scroll back up and tap **Try last weekend's thaw ↓**; it jumps to **Historical replay · real recorded data · not live**. Set +2%. Tap **Thaw it**: cracks run across the ice, $134.08 turns into an orange **$137.00**, then "+2.17% … 983 points". Let it breathe for a second. | "And this is The Thaw. Here's last weekend's real freeze, replayed. I said up two percent… it woke up at a hundred thirty-seven. Off by point one seven. Nine hundred eighty-three points." |
 | 0:50–1:02 | Show the line under it: "played on Base Sepolia as round #2 (marked replay onchain), resolved, settled at +2.17%", then click through to the contract on Sepolia Basescan. Optional: if you have a wallet extension with Base Sepolia test ETH, show "Seal it onchain" on the live round instead, and say it's your own test wallet. | "Underneath, every round lives in a contract on Base Sepolia. Guesses are sealed onchain, and the official Chainlink feed decides. The replay is labelled replay, right on chain." |
-| 1:02–1:15 | Back to the top tile, then open **How it stays fair** for a beat. | "This weekend's round is open now and settles when trading resumes Monday. One honest caveat: a single relayer copies the mainnet prices across, so it's verifiable, not trustless. The Freeze. When Wall Street sleeps, we play." |
+| 1:02–1:15 | Back to the top tile, then open **How it stays fair** for a beat. | "This weekend's round is open now and settles when trading resumes Monday. One honest caveat: a single relayer copies the mainnet prices across, so it's verifiable, not trustless. Thawbeat. When Wall Street sleeps, we play." |
 
 Do not show or say: any outcome for this weekend's live round, user counts, or the demo wallet as a player.
 
@@ -46,8 +46,8 @@ Do not show or say: any outcome for this weekend's live round, user counts, or t
 
 > When Wall Street sleeps, we play. 🧊
 >
-> Every weekend, tokenized-stock prices on Base freeze. The Freeze lets you seal a guess for where $NVDA wakes up,
-> settled by the first Chainlink round after the freeze.
+> Every weekend, tokenized-stock prices on Base freeze. Thawbeat lets you seal a guess for where $NVDA wakes up,
+> settled at The Thaw: the first Chainlink round after the freeze.
 >
 > No money. No token. Live round open now on Base Sepolia.
 >
@@ -56,7 +56,7 @@ Do not show or say: any outcome for this weekend's live round, user counts, or t
 
 ## Form answers (draft)
 
-- **Project name:** The Freeze
+- **Project name:** Thawbeat (game phases: The Freeze and The Thaw; contract `FreezeGame`)
 - **Track:** Meme & Community Economies
 - **What it does:** A stake-free weekend prediction ritual around tokenized stocks on Base. When the Chainlink
   "Coinbase NVDA" feed freezes for the weekend, players seal a hidden guess of the move it will make when it wakes up.

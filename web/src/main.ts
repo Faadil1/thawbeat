@@ -382,7 +382,7 @@ function histogram(values: number[], truth: number): string {
   const bars = buckets
     .map((n, i) => `<span class="${i === idx(truth) ? "truth" : ""}" style="height:${(n / max) * 100}%" title="${i - 10}%: ${n}"></span>`)
     .join("");
-  return `<div class="dist" role="img" aria-label="Distribution of revealed guesses from -10% to +10%; the highlighted bar is where it actually woke up">${bars}</div><div class="scale"><span>−10%</span><span>orange bar = actual ${formatBps(truth)}</span><span>+10%</span></div>`;
+  return `<div class="dist" role="img" aria-label="Distribution of revealed guesses from -10% to +10%; the highlighted bar is where it actually woke up">${bars}</div><div class="scale"><span>−10%</span><span>highlighted = woke up ${formatBps(truth)} · height = guesses</span><span>+10%</span></div>`;
 }
 
 // ------------------------------------------------------------------ boot

@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Freeze: when Wall Street sleeps, we play</title>
+    <title>Thawbeat: when Wall Street sleeps, we play</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b1220%22/%3E%3Cpath d=%22M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11%22 stroke=%22%23bfe6ff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
-    <meta name="description" content="Predict where a frozen tokenized-stock price wakes up. No money, no wallet needed." />
+    <meta name="description" content="Thawbeat: predict where a frozen tokenized-stock price wakes up. No money, no wallet needed." />
+    <meta property="og:title" content="Thawbeat: when Wall Street sleeps, we play" />
+    <meta property="og:description" content="Seal a guess during The Freeze. See how you did at The Thaw. No money, no wallet needed." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b1220" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <main id="app">
       <header class="masthead">
-        <p class="wordmark">THE FREEZE</p>
+        <p class="wordmark">THAWBEAT</p>
         <h1>When Wall Street sleeps, we play.</h1>
-        <p class="lede">Predict where a frozen stock price wakes up. Seal your guess, then see how you did when it thaws. No money. No wallet needed.</p>
+        <p class="lede">Predict where a frozen stock price wakes up. Seal your guess during The Freeze, then see how you did at The Thaw. No money. No wallet needed.</p>
+        <a class="jump" href="#replay">Try last weekend's thaw ↓</a>
       </header>
 
       <section class="stage" aria-labelledby="live-title">
@@ -59,7 +65,7 @@
         </div>
       </section>
 
-      <section class="replay" aria-labelledby="replay-title">
+      <section class="replay" id="replay" aria-labelledby="replay-title">
         <p class="replay-label">Historical replay · real recorded data · not live</p>
         <h2 id="replay-title">Try a thaw right now</h2>
         <p class="help">On Friday, Dec 4, 2026, NVIDIA's onchain price froze at <strong id="rp-anchor-price"></strong>. Guess where it woke up, then thaw it.</p>

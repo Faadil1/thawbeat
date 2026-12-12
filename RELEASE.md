@@ -1,4 +1,4 @@
-# Release checklist (nothing here has been executed; each step needs the owner's go-ahead)
+# Thawbeat release checklist (nothing here has been executed; each step needs the owner's go-ahead)
 
 State at preparation (2026-12-12): local repo only, no remote. FreezeGame is deployed on Base Sepolia at
 `0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3`; live round #1 open, historical replay #2 resolved.
@@ -13,7 +13,8 @@ State at preparation (2026-12-12): local repo only, no remote. FreezeGame is dep
 - [ ] Re-run the secret scan (done before commit `9c6cd05`: only forge-std library text, Anvil's public dev key in
       local-only scripts and a throwaway local keystore password matched). `deployments/*.local.json` (the demo salt)
       is gitignored.
-- [ ] `gh repo create Faadil1/the-freeze --public --source ~/src/the-freeze --remote origin --push`
+- [ ] `gh repo create Faadil1/thawbeat --public --source ~/src/the-freeze --remote origin --push` (the local folder keeps
+      its working name; the public repository is `thawbeat`)
 - [ ] Open the repo page and check README renders, `evidence/` is present and no `.local.json` file is listed.
 
 ## 2. Contract source verification (Sourcify, no API key)

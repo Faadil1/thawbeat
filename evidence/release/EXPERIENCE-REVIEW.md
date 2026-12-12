@@ -88,3 +88,18 @@ The distinctions hold. One soft gap: the existence of onchain live round #1 is o
 - **D. Histogram legend wording:** "highlighted column = where it woke up (+2.17%) · height = number of guesses".
   Copy only.
 - **B. Identity (post-deadline):** a simple ice-cube mark and a display face for the wordmark. Not for today.
+
+## Addendum: Thawbeat rebrand and approved polish (re-measured)
+
+Owner-approved changes A, C and D were applied together with the public rename to **Thawbeat** (phases: The Freeze,
+The Thaw). Recommendation B was not applied. Re-measured in the same real-chain setup on desktop and mobile
+(`thawbeat/`, `thawbeat/thawbeat-observations.json`):
+
+- **A.** "Try last weekend's thaw ↓" sits under the lede, above the fold on both viewports (36 px tall), first in tab
+  order. Clicking it lands the historical replay section at the top of the viewport (`#replay`). Smooth scrolling
+  applies only when reduced motion is not requested.
+- **C.** Disclosure summaries and "Change my draft" now measure at least 24 px. The only targets under 24 px are
+  two links inside sentences (the feed address and "round #2"), which fall under WCAG 2.5.8's inline exception.
+- **D.** Chart legend: "highlighted = woke up +2.17% · height = guesses".
+- Unchanged: no overflow, smallest text 12 px, reduced-motion thaw after about 72 ms, no console errors, the onchain replay
+  panel reads genuine round #2 data, and the guest draft still says "on this device only".

@@ -52,8 +52,8 @@
    "keccak256": "0xa755ef1998ba5a353e9b01c31a3949c14a808cd3dbc05e4f14e9b68826214b75"
   },
   "evidence/release/EXPERIENCE-REVIEW.md": {
-   "sha256": "7dc91cbb1b97132b882fa2f03196ed9977670e0d47c88834a71574c8b7ab281c",
-   "bytes": 6197
+   "sha256": "17b17e793de3b4d82e49f547be578200f05b783ad064ecebd025d1a1767a8ded",
+   "bytes": 7344
   },
   "evidence/release/desktop-01-first-screen.png": {
    "sha256": "8d3e204b7766ecbb1f7a7252c44b5c3fab9e4096add8c6de6b9717b942e945e1",
@@ -111,6 +111,71 @@
   "evidence/release/run-final.mjs": {
    "sha256": "811baa549b472f3503c4dcdc18d294575481cefde0c1aefd93caf22c3692e9b5",
    "bytes": 5302
+  },
+  "evidence/release/thawbeat/desktop-01-first-screen.png": {
+   "sha256": "b6795d5968b6498839a5a9c6cd78b75564ccb56e0a39f8134b3be293156a27fe",
+   "bytes": 235395
+  },
+  "evidence/release/thawbeat/desktop-01b-after-thaw-link.png": {
+   "sha256": "54a4981941a12227a138879b4c9feff04bd58f9f9abd6c302432ef501d4f2b8c",
+   "bytes": 166286
+  },
+  "evidence/release/thawbeat/desktop-02-guest-draft-vs-onchain.png": {
+   "sha256": "7ea88084a172f0cf102c4d5e4e7c642c442211c5ea71054bff52af87693c8d87",
+   "bytes": 56663
+  },
+  "evidence/release/thawbeat/desktop-03-replay-before-thaw.png": {
+   "sha256": "4a814985ed1a6b2da941d8de312d070c3edf6905652896d0ac8aab6cd8b1fcad",
+   "bytes": 151932
+  },
+  "evidence/release/thawbeat/desktop-04-thaw-in-progress.png": {
+   "sha256": "7fd263d694c0c1d6426499eac24b1d3f531b01fcd722b305d64c2bc6f2932afb",
+   "bytes": 121836
+  },
+  "evidence/release/thawbeat/desktop-05-thawed-with-onchain-evidence.png": {
+   "sha256": "921802555f2f10fbf97a3549a4609366cd2a89088d4930c9586420bc9edc08b4",
+   "bytes": 119953
+  },
+  "evidence/release/thawbeat/desktop-06-full-page.png": {
+   "sha256": "6532d1718102bc53326bbf6dc3ec5c7d676bf4abaf5d45c29767d78f7678042f",
+   "bytes": 406546
+  },
+  "evidence/release/thawbeat/mobile-01-first-screen.png": {
+   "sha256": "32e1c5d7afaca433a1fc8ae46b5fb42afdc562bddfcc69a4235a622b0519cf6f",
+   "bytes": 364193
+  },
+  "evidence/release/thawbeat/mobile-01b-after-thaw-link.png": {
+   "sha256": "521cf9560a5f221abb9667bbe13fc9df878950d562abaee080ac614f162ac078",
+   "bytes": 281177
+  },
+  "evidence/release/thawbeat/mobile-02-guest-draft-vs-onchain.png": {
+   "sha256": "db44ebc09eac49aae2be01a1626ba3e2e6b32aa80681c228a807f4c0acce73e8",
+   "bytes": 171951
+  },
+  "evidence/release/thawbeat/mobile-03-replay-before-thaw.png": {
+   "sha256": "20027a4c43fbc743028d437c6ba0dc50e5023211511ab69851ff02c143990a1e",
+   "bytes": 280178
+  },
+  "evidence/release/thawbeat/mobile-04-thaw-in-progress.png": {
+   "sha256": "669b52de3dedf3171633942ef61d2dfb06ac3b133b4706ea96ba8385d5d3c805",
+   "bytes": 179347
+  },
+  "evidence/release/thawbeat/mobile-05-thawed-with-onchain-evidence.png": {
+   "sha256": "9678fc2e3aa40c2702aaf08ac350226b486fe74942d67f386e1e2ef42814e531",
+   "bytes": 285945
+  },
+  "evidence/release/thawbeat/mobile-06-full-page.png": {
+   "sha256": "9fe73271e4d5ad9d28800d1189b6683d6dfbda62034cea143cf12713ad2070b1",
+   "bytes": 820435
+  },
+  "evidence/release/thawbeat/run-thawbeat.mjs": {
+   "sha256": "8d68eceeab399a8a5e3f509b3820a792a9b58f7f32a41aee08f4a18c59e7aab1",
+   "bytes": 6095
+  },
+  "evidence/release/thawbeat/thawbeat-observations.json": {
+   "sha256": "47fac1693f58b97e92615e3acc622b33e398e6308cd7810ab8d5be50e86bd891",
+   "bytes": 4433,
+   "keccak256": "0x4f05ffd90fc7adfde2d90db8eaddd64ddc094b68a821dc6d5d0ca79c7e005f1d"
   },
   "evidence/replay/nvda-2026-12-04-anchor.json": {
    "sha256": "4ec3623dc5fe8d8c177566fcd534dec09bee5bc38b27c6395318dc2a8a462412",

@@ -1,12 +1,16 @@
-# The Freeze
+# Thawbeat
 
 **When Wall Street sleeps, we play.**
 
-Every weekend, the onchain prices of tokenized stocks on Base stop moving. The Freeze turns that silence into a
-shared ritual: predict where a frozen stock price will wake up, seal your guess, and see how you compare with
+Every weekend, the onchain prices of tokenized stocks on Base stop moving. Thawbeat turns that silence into a
+shared ritual in two phases, **The Freeze** and **The Thaw**: predict where a frozen stock price will wake up, seal your guess, and see how you compare with
 everyone else when the price feed resumes.
 
 No money. No token. No trading. No wallet needed to try it.
+
+*Naming:* Thawbeat is the product. The Freeze (prices stop, guesses are sealed) and The Thaw (the first update
+after the freeze settles the round) are its two phases. The contract keeps its reviewed, deployed identifiers
+(`FreezeGame`), and this repository and its evidence were built under the working name "The Freeze".
 
 Built for [Base Stocks Maxxing](https://www.base.org/stocksmaxxing). Suggested track: Meme & Community Economies.
 
