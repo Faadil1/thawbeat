@@ -51,6 +51,10 @@
    "bytes": 5499,
    "keccak256": "0xa755ef1998ba5a353e9b01c31a3949c14a808cd3dbc05e4f14e9b68826214b75"
   },
+  "evidence/release/EXPERIENCE-REVIEW.md": {
+   "sha256": "7dc91cbb1b97132b882fa2f03196ed9977670e0d47c88834a71574c8b7ab281c",
+   "bytes": 6197
+  },
   "evidence/release/desktop-01-first-screen.png": {
    "sha256": "8d3e204b7766ecbb1f7a7252c44b5c3fab9e4096add8c6de6b9717b942e945e1",
    "bytes": 238783

@@ -21,33 +21,26 @@ No money, no token, no trading.
 | Builder demo seal / reveal | https://sepolia.basescan.org/tx/0x84c10e4d5f979b8d69d648aabd1f39e9f3e742b09e5994d475b260ee29cc6d8f / https://sepolia.basescan.org/tx/0x84f15f2f876639d7d4874a1904704a98d1c49e98a414605db277e3867582785f, from the relayer wallet (`0x6B07…C052`), +2.00% → 983 points; a builder demonstration, not a user. Player stats stay 0 (replays are isolated) |
 | Source feed (Base mainnet) | https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513 ("Coinbase NVDA") |
 
-## Frontend hosting proposal (needs owner authorization)
+## Frontend hosting (needs owner authorization)
 
-Static Vite build (`web/dist`, ~350 KB JS, no server, no secrets). Recommended host: Vercel or Cloudflare Pages from
-the public repo, with build command `cd web && npm ci && npm run build`, output `web/dist`, and environment variables
-`VITE_FREEZE_GAME`, `VITE_FREEZE_DEPLOY_BLOCK`, `VITE_REPLAY_ROUND`, `VITE_DEMO_WALLETS` (relayer address). The browser
-reads the public RPCs `mainnet.base.org` and `sepolia.base.org`, which allow CORS (checked from localhost). Verify
-after deploy with `evidence/browser/run.mjs` pointed at the hosted URL.
+See `RELEASE.md` §3. Vercel, project root `web`, config in `web/vercel.json`, public build settings in
+`web/.env.production`. Static only: no server, no secrets. The default `npm run build` output was tested in real
+Chromium against the deployed contract on desktop and mobile (`evidence/release/`).
 
-## Demo video script (about 2 minutes, screen recording)
+## Demo video script (75 seconds; experience first, blockchain last)
 
-1. **0:00 Hook.** Show the live page: "It's Saturday. NVIDIA's onchain price on Base has been frozen since Friday
-   21:10 UTC. When Wall Street sleeps, we play."
-2. **0:15 Proof it's real.** Open "What is this price?": the Chainlink "Coinbase NVDA" feed, round …5746, and the
-   mainnet block. Say: "This is the feed's total-return value, read live, not a mock."
-3. **0:30 Play.** Drag the slider and point at the implied price. Press "Seal my guess" and the card frosts over. Say:
-   "Sealed on this device. One tap more and it's onchain."
-4. **0:45 Onchain.** "Seal it onchain" → the wallet switches to Base Sepolia → confirm → "Sealed onchain ✓". Open the
-   transaction on Sepolia Basescan. Say: "The commitment hides the number and binds it to me and this round."
-5. **1:00 Challenge.** "Challenge a friend" → show the copied text: no number in it.
-6. **1:10 The thaw (labelled replay).** Scroll to "Historical replay · real recorded data · not live". Guess +2%,
-   press "Thaw it": cracks, then $134.08 → $137.00, +2.17%, 983 points. Say: "This is last weekend's real freeze.
-   This weekend's thaw lands Monday 01:00 UTC, after the deadline, and we won't pretend otherwise."
-7. **1:35 Onchain replay.** Show the replay round on Sepolia: resolved at +2.17% with the builder's demo seal
-   labelled.
-8. **1:45 Fairness.** Open "How it stays fair": settlement must be exactly the next round, sealing closes before the
-   thaw, replays never count, and the relayer is trusted, disclosed in plain words.
-9. **1:55 Close.** "No money, no token, just the weekend ritual. The Freeze."
+Record the page at phone width or a narrow desktop window. Captions on. Calm voice, no music needed.
+
+| Time | On screen | Voice-over |
+|---|---|---|
+| 0:00–0:08 | Page opens on the frozen NVDA tile: **$127.98 · Frozen · market closed**. Hold still. | "Every weekend, Wall Street goes to sleep, and NVIDIA's price on Base freezes. Right now it's stuck at a hundred twenty-seven ninety-eight." |
+| 0:08–0:20 | Drag the slider slowly to −1.2%. The implied price follows ("≈ $126.44 when it wakes"). Tap **Seal my guess**: the number frosts over. | "The Freeze is a game about one question: where will it wake up? Pick your move, and seal it. No money, no wallet needed." |
+| 0:20–0:28 | Tap **Challenge a friend**. Show the copied message: no number in it. | "Then dare a friend. They can't see your guess, and you can't see theirs." |
+| 0:28–0:50 | Scroll to **Historical replay · real recorded data · not live**. Set +2%. Tap **Thaw it**: cracks run across the ice, $134.08 turns into an orange **$137.00**, then "+2.17% … 983 points". Let it breathe for a second. | "This is the moment. Here's last weekend's real freeze, replayed. I said up two percent… it woke up at a hundred thirty-seven. Off by point one seven. Nine hundred eighty-three points." |
+| 0:50–1:02 | Show the line under it: "played on Base Sepolia as round #2 (marked replay onchain), resolved, settled at +2.17%", then click through to the contract on Sepolia Basescan. Optional: if you have a wallet extension with Base Sepolia test ETH, show "Seal it onchain" on the live round instead, and say it's your own test wallet. | "Underneath, every round lives in a contract on Base Sepolia. Guesses are sealed onchain, and the official Chainlink feed decides. The replay is labelled replay, right on chain." |
+| 1:02–1:15 | Back to the top tile, then open **How it stays fair** for a beat. | "This weekend's round is open now and settles when trading resumes Monday. One honest caveat: a single relayer copies the mainnet prices across, so it's verifiable, not trustless. The Freeze. When Wall Street sleeps, we play." |
+
+Do not show or say: any outcome for this weekend's live round, user counts, or the demo wallet as a player.
 
 ## X post draft (owner posts; must tag @buildonbase and attach the video)
 
