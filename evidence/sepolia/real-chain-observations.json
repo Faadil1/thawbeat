@@ -1,0 +1,58 @@
+{
+  "desktop": {
+    "msToLiveTile": 277,
+    "badge": "Frozen · market closed",
+    "price": "$127.98",
+    "line": "Wall Street is closed, so this price has stopped moving. It will wake up when trading resumes.",
+    "meta": "Frozen for 10h 58m. Usually wakes around Sun 8:00 PM ET, when overnight trading opens. Not guaranteed.",
+    "proof": "",
+    "onchain": "",
+    "replayTitle": "Try a thaw right now",
+    "rpOnchain": "Couldn't read the onchain replay round right now.",
+    "hosts": [
+      "mainnet.base.org",
+      "sepolia.base.org"
+    ],
+    "overflow": 0,
+    "links": [
+      "https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513"
+    ],
+    "firstScreenText": "THE FREEZE\n\nWhen Wall Street sleeps, we play.\n\nPredict where a frozen stock price wakes up. Seal your guess, then see how you did when it thaws. No money. No wallet needed.\n\nThis weekend's frozen price\nNVDA\nFrozen · market closed\n\n$127.98\n\nWall Street is closed, so this price has stopped moving. It will wake up when trading resumes.\n\nFrozen for 10h 58m. Usually wakes around Sun 8:00 PM ET, when ov",
+    "replayResult": "+2.17%\n\nIt woke up at $137.00 on the first update after the freeze.\n\nYou said +2.00%. Off by 0.17%. 983 points.",
+    "rpBadge": "Woke up Sun 8:00 PM ET",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 413 ()",
+      "Failed to load resource: the server responded with a status of 413 ()",
+      "Failed to load resource: the server responded with a status of 413 ()",
+      "Failed to load resource: the server responded with a status of 413 ()"
+    ]
+  },
+  "mobile": {
+    "msToLiveTile": 281,
+    "badge": "Frozen · market closed",
+    "price": "$127.98",
+    "line": "Wall Street is closed, so this price has stopped moving. It will wake up when trading resumes.",
+    "meta": "Frozen for 10h 58m. Usually wakes around Sun 8:00 PM ET, when overnight trading opens. Not guaranteed.",
+    "proof": "",
+    "onchain": "",
+    "replayTitle": "Try a thaw right now",
+    "rpOnchain": "Couldn't read the onchain replay round right now.",
+    "hosts": [
+      "mainnet.base.org",
+      "sepolia.base.org"
+    ],
+    "overflow": 0,
+    "links": [
+      "https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513"
+    ],
+    "firstScreenText": "THE FREEZE\n\nWhen Wall Street sleeps, we play.\n\nPredict where a frozen stock price wakes up. Seal your guess, then see how you did when it thaws. No money. No wallet needed.\n\nThis weekend's frozen price\nNVDA\nFrozen · market closed\n\n$127.98\n\nWall Street is closed, so this price has stopped moving. It will wake up when trading resumes.\n\nFrozen for 10h 58m. Usually wakes around Sun 8:00 PM ET, when ov",
+    "replayResult": "+2.17%\n\nIt woke up at $137.00 on the first update after the freeze.\n\nYou said +2.00%. Off by 0.17%. 983 points.",
+    "rpBadge": "Woke up Sun 8:00 PM ET",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 413 ()",
+      "Failed to load resource: the server responded with a status of 413 ()",
+      "Failed to load resource: the server responded with a status of 413 ()",
+      "Failed to load resource: the server responded with a status of 413 ()"
+    ]
+  }
+}

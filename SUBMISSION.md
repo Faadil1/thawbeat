@@ -14,11 +14,11 @@ No money, no token, no trading.
 | Item | Value |
 |---|---|
 | Network | Base Sepolia (84532), test ETH only |
-| FreezeGame | ‹FREEZE_GAME› · https://sepolia.basescan.org/address/‹FREEZE_GAME› |
-| Deploy tx | https://sepolia.basescan.org/tx/‹DEPLOY_TX› |
-| Live NVDA round | #‹LIVE_ROUND›, anchor mainnet round 36893488147419105746; sealing closes Sun Dec 13 22:59 UTC · create tx ‹LIVE_CREATE_TX› |
-| Historical replay round | #‹REPLAY_ROUND› (`replay = true`), Dec 4–7 freeze, settled +2.17% · create ‹REPLAY_CREATE_TX› · resolve ‹REPLAY_RESOLVE_TX› |
-| Builder demo seal / reveal | ‹REPLAY_DEMO_SEAL_TX› / ‹REPLAY_DEMO_REVEAL_TX›, from the relayer wallet, labelled "builder's demo wallet" in the UI |
+| FreezeGame | `0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3` · https://sepolia.basescan.org/address/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3 (deploy block 70702515; runtime bytecode identical to the reviewed artifact, keccak `0x93fb5ba7…08da`) |
+| Deploy tx | https://sepolia.basescan.org/tx/0xd08ef54405fa6a2a87aa2af8d10e81a82ac63b64d1637d20f942b92f31c96798 |
+| Live NVDA round | #1, anchor mainnet round 36893488147419105746; sealing closes Sun Dec 13 22:59 UTC · **open and unresolved** · create https://sepolia.basescan.org/tx/0x9a24a7e3d8c969c3dfe2488e898268c85a406b32a3ed20414c251e87fd64fe61 |
+| Historical replay round | #2 (`replay = true`), **historical** Dec 4–7 freeze, settled +2.17% (217 bps) · create https://sepolia.basescan.org/tx/0x973ef389e0839fb16d48ef3b8ac98d21c9ed1f08ebf79620a547f1c22d788b22 · resolve https://sepolia.basescan.org/tx/0x922a9b1e209164795e7de85c55b8045fd19b51fe90cb86d8ad49670a81808828 |
+| Builder demo seal / reveal | https://sepolia.basescan.org/tx/0x84c10e4d5f979b8d69d648aabd1f39e9f3e742b09e5994d475b260ee29cc6d8f / https://sepolia.basescan.org/tx/0x84f15f2f876639d7d4874a1904704a98d1c49e98a414605db277e3867582785f, from the relayer wallet (`0x6B07…C052`), +2.00% → 983 points; a builder demonstration, not a user. Player stats stay 0 (replays are isolated) |
 | Source feed (Base mainnet) | https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513 ("Coinbase NVDA") |
 
 ## Frontend hosting proposal (needs owner authorization)
@@ -73,7 +73,7 @@ after deploy with `evidence/browser/run.mjs` pointed at the hosted URL.
   including the token multiplier, to classify a feed as closed for the weekend, paused for a corporate action,
   unexpectedly stale or live. It turns the feeds' real weekend freeze, observed to thaw at Sunday 20:00 ET, into the
   game.
-- **What's onchain:** FreezeGame on Base Sepolia (‹address›). It stores the round parameters, seals bound to the
+- **What's onchain:** FreezeGame on Base Sepolia (`0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3`). It stores the round parameters, seals bound to the
   player and the round, a settlement rule of anchor round + 1, a cancel if the price thawed before sealing closed,
   permissionless expiry, and deterministic scoring. There is no token and nothing transferable.
 - **Trust model:** One disclosed relayer copies mainnet rounds to Sepolia, with an evidence file and hash for each.

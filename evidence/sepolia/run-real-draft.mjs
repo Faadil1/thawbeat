@@ -1,0 +1,12 @@
+import { chromium } from "/tmp/claude-1000/s/995628276750/scratchpad/pw/node_modules/playwright-core/index.mjs";
+const browser = await chromium.launch({ executablePath: process.env.CHROME });
+const p = await (await browser.newContext({ viewport: { width: 1280, height: 860 } })).newPage();
+await p.goto("http://localhost:5201/"); await p.waitForFunction(() => !document.getElementById("live-tile").classList.contains("is-loading"));
+await p.waitForTimeout(2000);
+console.log("proof(textContent):", await p.$eval("#live-proof", e => e.textContent.trim()));
+await p.focus("#guess"); for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowRight");
+await p.click("#seal-btn"); await p.waitForTimeout(500);
+console.log("sealed:", await p.$eval("#sealed-value", e => e.innerText));
+console.log("onchain box:", await p.$eval("#onchain", e => e.innerText.trim()));
+await p.locator("#play").screenshot({ path: process.env.OUT + "/desktop-real-4-draft-onchain-offer.png" });
+await browser.close();

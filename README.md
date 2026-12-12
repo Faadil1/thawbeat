@@ -135,7 +135,7 @@ Feed addresses were cross-checked against the open-source
 ## Status, honestly
 
 - Contracts, relay, evidence and web app: working locally; tests pass.
-- Base Sepolia deployment: **pending the owner's deployment key and test ETH** (see `deployments/` once done).
+- Base Sepolia deployment: FreezeGame `0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3` (block 70702515), relayer `0x6B07B966647A32e90deDa848f474f185135Cc052`. Round #1 is the **live** NVDA round for the Dec 11–14 freeze: open, unresolved, settles only after the real thaw. Round #2 is the **historical replay** (Dec 4–7), resolved at +2.17% with one labelled builder demo reveal (983 points). Transactions and checks: `deployments/base-sepolia.env`, `evidence/sepolia/VERIFY.md`.
 - The first live thaw for this weekend's round is expected around Mon Dec 14, 01:00 UTC, which is **after** the
   competition deadline. The demo shows a live open round plus a labelled historical replay.
 - No users, participants or traction are claimed.

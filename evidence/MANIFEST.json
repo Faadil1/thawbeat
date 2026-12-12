@@ -44,22 +44,79 @@
   "evidence/live/nvda-anchor-2514.json": {
    "sha256": "e3fe715451ef4e3982ca9399a0876140fb1dc755a1a467924e033d542d3eec67",
    "bytes": 687,
-   "keccak256_as_relay_hashes": "0x330caae49b624f9fc8fd12cb2487ef417c15afc2261decb378b5eb1c3616bf04"
+   "keccak256": "0x330caae49b624f9fc8fd12cb2487ef417c15afc2261decb378b5eb1c3616bf04"
   },
   "evidence/nvda-freezes.json": {
    "sha256": "81dc994275fd4ba9732418bff5c2924232abf8972607425f98043d678cce276d",
    "bytes": 5499,
-   "keccak256_as_relay_hashes": "0xa755ef1998ba5a353e9b01c31a3949c14a808cd3dbc05e4f14e9b68826214b75"
+   "keccak256": "0xa755ef1998ba5a353e9b01c31a3949c14a808cd3dbc05e4f14e9b68826214b75"
+  },
+  "evidence/release/desktop-01-first-screen.png": {
+   "sha256": "8d3e204b7766ecbb1f7a7252c44b5c3fab9e4096add8c6de6b9717b942e945e1",
+   "bytes": 238783
+  },
+  "evidence/release/desktop-02-guest-draft-vs-onchain.png": {
+   "sha256": "e02300faa1200127bf70a5a316981b65d638fef991af9963ca3ea947f2e4b4a6",
+   "bytes": 57546
+  },
+  "evidence/release/desktop-03-replay-before-thaw.png": {
+   "sha256": "edc93e24bc3e2d601b8fbf132a021acce6f6b2694014d5fbe05b5fc8b6f23673",
+   "bytes": 151581
+  },
+  "evidence/release/desktop-04-thaw-in-progress.png": {
+   "sha256": "7fd263d694c0c1d6426499eac24b1d3f531b01fcd722b305d64c2bc6f2932afb",
+   "bytes": 121836
+  },
+  "evidence/release/desktop-05-thawed-with-onchain-evidence.png": {
+   "sha256": "d2b5579bf100e5f0e63d67f6e1113c6fef508421afaa4d55e9a58b1bda9e62a4",
+   "bytes": 119549
+  },
+  "evidence/release/desktop-06-full-page.png": {
+   "sha256": "e4a1dbd5aec8a2a1224f9e7d1dfdb5bf00d4cb0b0936e22196923f08e87038ce",
+   "bytes": 404711
+  },
+  "evidence/release/final-observations.json": {
+   "sha256": "5eb49a65fa0a69bcc7ae8e48fa6e517a9eb34d043dff133c958c0f8923f244f1",
+   "bytes": 4140,
+   "keccak256": "0x16725301273f8429f67f46edcc88e55dc1c1cbc435536b8647321fb757a39982"
+  },
+  "evidence/release/mobile-01-first-screen.png": {
+   "sha256": "df65e671b8221364c69dbd3223a6999af687f6f80e4192ac457fff993c1d2fac",
+   "bytes": 363730
+  },
+  "evidence/release/mobile-02-guest-draft-vs-onchain.png": {
+   "sha256": "bc916d9618e82288402712790db7ef54452ca28365860ef99dde654294c3f1c2",
+   "bytes": 171704
+  },
+  "evidence/release/mobile-03-replay-before-thaw.png": {
+   "sha256": "328113756b36148f6035bbc4a378aedb022b6303aab2780af051b9b8c041352b",
+   "bytes": 275427
+  },
+  "evidence/release/mobile-04-thaw-in-progress.png": {
+   "sha256": "fda326b928e3654ed105b47ed5159af2598ecf4543acc5f2c1fbe97b0fdfc1b9",
+   "bytes": 179468
+  },
+  "evidence/release/mobile-05-thawed-with-onchain-evidence.png": {
+   "sha256": "7d850e8e0571a419e24e3c03ff666b3c62d91d820024adf98f05a981ecc8a0ed",
+   "bytes": 288087
+  },
+  "evidence/release/mobile-06-full-page.png": {
+   "sha256": "0b42786abbcec142efbc497773556317a63fea9aaaeec95aeb2e82972ba0a3af",
+   "bytes": 802575
+  },
+  "evidence/release/run-final.mjs": {
+   "sha256": "811baa549b472f3503c4dcdc18d294575481cefde0c1aefd93caf22c3692e9b5",
+   "bytes": 5302
   },
   "evidence/replay/nvda-2026-12-04-anchor.json": {
    "sha256": "4ec3623dc5fe8d8c177566fcd534dec09bee5bc38b27c6395318dc2a8a462412",
    "bytes": 375,
-   "keccak256_as_relay_hashes": "0x3f1f34dec702edb48de2fc01c26208367e7b038a6ff1370d2e3938323490263c"
+   "keccak256": "0x3f1f34dec702edb48de2fc01c26208367e7b038a6ff1370d2e3938323490263c"
   },
   "evidence/replay/nvda-2026-12-04-thaw.json": {
    "sha256": "31ed2604afcf2875bf07955abfea624f79db75c57d36fa78c4fac7135fb3f9a6",
    "bytes": 390,
-   "keccak256_as_relay_hashes": "0x6456eaf51a567bbf4315a0643407c1fd55321505db074dab0383d8185061bfc8"
+   "keccak256": "0x6456eaf51a567bbf4315a0643407c1fd55321505db074dab0383d8185061bfc8"
   },
   "evidence/review/FIXES.md": {
    "sha256": "e0886c7194af58389ff806d1648869497772a13099198b953b53e8c40ece4eb8",
@@ -72,6 +129,51 @@
   "evidence/review/codex-review-2026-12-12.md": {
    "sha256": "40ce96dc5f7842679f7b9b0d0ce5e5048e6256df70b52dc6d4eeb947c119e310",
    "bytes": 17972
+  },
+  "evidence/sepolia/VERIFY.md": {
+   "sha256": "75a579b4c41136f529f92f2c44deb33315083a556dd737176a0c21706ac42783",
+   "bytes": 7302
+  },
+  "evidence/sepolia/bridge-0.1.sh": {
+   "sha256": "1700a643e47162d8e2eef71acbaa4251c2dd3420a82b4bd429587e959c1b75d0",
+   "bytes": 1484
+  },
+  "evidence/sepolia/desktop-real-1-top.png": {
+   "sha256": "d4a5c742242abd578b55f437abaa8568ddd499ccbd867c06339e6c926e251941",
+   "bytes": 247358
+  },
+  "evidence/sepolia/desktop-real-4-draft-onchain-offer.png": {
+   "sha256": "9f0d20121f9ccdef174cbf2f5f33a8d452d396194974b2c2163396b7491fc59e",
+   "bytes": 58733
+  },
+  "evidence/sepolia/mobile-real-2-full.png": {
+   "sha256": "840f46d15bda92353aca0c331e5337888caa5b28b6b2dce7b0b7b46fa9cca5fc",
+   "bytes": 662758
+  },
+  "evidence/sepolia/mobile-real-3-thawed.png": {
+   "sha256": "2c3e34fc18528877aef4a52193c379d79788e4a3d746e62d4951a5113529dad2",
+   "bytes": 133985
+  },
+  "evidence/sepolia/password-wrapper.sh": {
+   "sha256": "6889594b5e9d7b098872c88328c44b41497a8f8254c8156cfbfea75e16cfc6ce",
+   "bytes": 2353
+  },
+  "evidence/sepolia/real-chain-observations.json": {
+   "sha256": "ddbe7b472360df162e6607886f5b5c013b54602c526714a334bbf117fe79a7fe",
+   "bytes": 3279,
+   "keccak256": "0x2c9db282fd6fc4819f441473a39e36723e2df26820cdbff48175fac5676725f3"
+  },
+  "evidence/sepolia/run-real-chain.mjs": {
+   "sha256": "157c6bbdadfc3869ab475cf1ad3a84a64f88fe4b56b0c182c56c44f4f0c6ccb4",
+   "bytes": 2983
+  },
+  "evidence/sepolia/run-real-draft.mjs": {
+   "sha256": "77ec23b835e80ac712d3d8d48c152cd4e2b2e6e3233968340d9193c53b9f734c",
+   "bytes": 990
+  },
+  "evidence/sepolia/runbook-output.log": {
+   "sha256": "e0198a0142598c3d94b4eefc9a44889f6c6c064252d0affefe9c3ee258053684",
+   "bytes": 3559
   }
  }
 }

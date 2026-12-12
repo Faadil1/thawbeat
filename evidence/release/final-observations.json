@@ -1,0 +1,163 @@
+{
+  "desktop": {
+    "rpOnchain": "This replay was also played on Base Sepolia as round #2 (marked replay onchain), resolved, settled at +2.17%.\n\n1 revealed guess onchain (1 from the builder's labelled demo wallets):\n\n−10%\norange bar = actual +2.17%\n+10%",
+    "rpOnchainLinks": [
+      "https://sepolia.basescan.org/address/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3"
+    ],
+    "aboveFold": [
+      {
+        "id": "H1",
+        "bottom": 161,
+        "visible": true
+      },
+      {
+        "id": "live-price",
+        "bottom": 448,
+        "visible": true
+      },
+      {
+        "id": "guess",
+        "bottom": 836,
+        "visible": true
+      },
+      {
+        "id": "seal-btn",
+        "bottom": 1002,
+        "visible": false
+      }
+    ],
+    "slider": {
+      "out": "-1.2%",
+      "price": "≈ $126.44 when it wakes",
+      "valuetext": "down 1.2 percent"
+    },
+    "draft": {
+      "sealed": "-1.20%",
+      "onchainBox": "Make it official: seal it on Base Sepolia, a free test network. Sealing closes Sun, 5:59 PM EST.\n\nNeeds a browser wallet with a little Base Sepolia test ETH (free from a faucet)."
+    },
+    "replayResult": "+2.17%\n\nIt woke up at $137.00 on the first update after the freeze.\n\nYou said +2.00%. Off by 0.17%. 983 points.",
+    "overflow": 0,
+    "minFont": {
+      "px": 12,
+      "where": "P: THE FREEZE"
+    },
+    "tapTargets": [
+      {
+        "el": "SUMMARY:What is this price?",
+        "h": 21
+      },
+      {
+        "el": "A:",
+        "h": 14
+      },
+      {
+        "el": "unseal-btn:Change my draft",
+        "h": 21
+      },
+      {
+        "el": "A:round #2",
+        "h": 16
+      },
+      {
+        "el": "SUMMARY:How it stays fair",
+        "h": 21
+      }
+    ],
+    "getLogs": [
+      {
+        "host": "base-sepolia-rpc.publicnode.com",
+        "status": 200,
+        "n": 0
+      }
+    ],
+    "errors": []
+  },
+  "mobile": {
+    "rpOnchain": "This replay was also played on Base Sepolia as round #2 (marked replay onchain), resolved, settled at +2.17%.\n\n1 revealed guess onchain (1 from the builder's labelled demo wallets):\n\n−10%\norange bar = actual +2.17%\n+10%",
+    "rpOnchainLinks": [
+      "https://sepolia.basescan.org/address/0x539b5d6998328Cd916b0F4755E86958d2EC27Dc3"
+    ],
+    "aboveFold": [
+      {
+        "id": "H1",
+        "bottom": 135,
+        "visible": true
+      },
+      {
+        "id": "live-price",
+        "bottom": 420,
+        "visible": true
+      },
+      {
+        "id": "guess",
+        "bottom": 851,
+        "visible": false
+      },
+      {
+        "id": "seal-btn",
+        "bottom": 1018,
+        "visible": false
+      }
+    ],
+    "slider": {
+      "out": "-1.2%",
+      "price": "≈ $126.44 when it wakes",
+      "valuetext": "down 1.2 percent"
+    },
+    "draft": {
+      "sealed": "-1.20%",
+      "onchainBox": "Make it official: seal it on Base Sepolia, a free test network. Sealing closes Sun, 5:59 PM EST.\n\nNeeds a browser wallet with a little Base Sepolia test ETH (free from a faucet)."
+    },
+    "replayResult": "+2.17%\n\nIt woke up at $137.00 on the first update after the freeze.\n\nYou said +2.00%. Off by 0.17%. 983 points.",
+    "overflow": 0,
+    "minFont": {
+      "px": 12,
+      "where": "P: THE FREEZE"
+    },
+    "tapTargets": [
+      {
+        "el": "SUMMARY:What is this price?",
+        "h": 21
+      },
+      {
+        "el": "A:",
+        "h": 14
+      },
+      {
+        "el": "unseal-btn:Change my draft",
+        "h": 21
+      },
+      {
+        "el": "A:round #2",
+        "h": 16
+      },
+      {
+        "el": "SUMMARY:How it stays fair",
+        "h": 21
+      }
+    ],
+    "getLogs": [
+      {
+        "host": "base-sepolia-rpc.publicnode.com",
+        "status": 200,
+        "n": 0
+      }
+    ],
+    "errors": []
+  },
+  "keyboardOrder": [
+    "SUMMARY:What is this price",
+    "guess",
+    "seal-btn:Seal my guess",
+    "rp-guess",
+    "thaw-btn:Thaw it",
+    "SUMMARY:How it stays fair",
+    "BODY:THE FREEZE\n\nWhen W",
+    "SUMMARY:What is this price",
+    "guess",
+    "seal-btn:Seal my guess",
+    "rp-guess",
+    "thaw-btn:Thaw it"
+  ],
+  "reducedMotionResultMs": 76
+}

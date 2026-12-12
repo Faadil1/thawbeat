@@ -26,6 +26,9 @@ export const GAME_DEPLOY_BLOCK = BigInt(import.meta.env.VITE_FREEZE_DEPLOY_BLOCK
 
 export const mainnet = createPublicClient({ chain: base, transport: http("https://mainnet.base.org") });
 export const sepolia = createPublicClient({ chain: baseSepolia, transport: http("https://sepolia.base.org") });
+// Event history only: sepolia.base.org caps eth_getLogs at a 200-block range, so log scans use a public
+// Base Sepolia RPC without that cap. Reads of contract state still go through sepolia.base.org.
+const sepoliaLogs = createPublicClient({ chain: baseSepolia, transport: http("https://base-sepolia-rpc.publicnode.com") });
 
 const feedAbi = parseAbi([
   "function latestRoundData() view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)",
@@ -91,7 +94,7 @@ export async function listRounds(): Promise<GameRound[]> {
 /** Predictions actually revealed onchain for a round. Never padded with demo data. */
 export async function revealedPredictions(id: bigint): Promise<{ player: Address; bps: number }[]> {
   if (!GAME_ADDRESS) return [];
-  const logs = await sepolia.getContractEvents({
+  const logs = await sepoliaLogs.getContractEvents({
     address: GAME_ADDRESS,
     abi: freezeGameAbi,
     eventName: "Revealed",
