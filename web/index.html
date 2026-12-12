@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Freeze: when Wall Street sleeps, we play</title>
+    <meta name="description" content="Predict where a frozen tokenized-stock price wakes up. No money, no wallet needed." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header class="masthead">
+        <p class="wordmark">THE FREEZE</p>
+        <h1>When Wall Street sleeps, we play.</h1>
+        <p class="lede">Predict where a frozen stock price wakes up. Seal your guess, then see how you did when it thaws. No money. No wallet needed.</p>
+      </header>
+
+      <section class="stage" aria-labelledby="live-title">
+        <h2 id="live-title" class="sr-only">This weekend's frozen price</h2>
+        <div id="live-tile" class="tile is-loading" aria-live="polite">
+          <div class="frost" aria-hidden="true"></div>
+          <div class="tile-body">
+            <div class="tile-top">
+              <span class="ticker" id="live-ticker">NVDA</span>
+              <span class="badge" id="live-badge">Reading the price…</span>
+            </div>
+            <p class="price" id="live-price">—</p>
+            <p class="tile-line" id="live-line">&nbsp;</p>
+            <p class="tile-meta" id="live-meta">&nbsp;</p>
+          </div>
+        </div>
+        <details class="explain">
+          <summary>What is this price?</summary>
+          <p id="live-explain">
+            It comes from the Chainlink "Coinbase NVDA" price feed on Base, the network where Coinbase's tokenized stocks live.
+            It is the value of one tokenized share, including dividends that were reinvested, so it can sit slightly above NVIDIA's plain share price.
+          </p>
+          <p class="mono" id="live-proof"></p>
+        </details>
+      </section>
+
+      <section class="play" id="play" aria-labelledby="play-title">
+        <h2 id="play-title">Where will it wake up?</h2>
+        <div class="guess">
+          <output id="guess-out" for="guess" class="guess-out">+0.0%</output>
+          <p class="guess-price" id="guess-price">&nbsp;</p>
+          <input id="guess" type="range" min="-1000" max="1000" step="10" value="0" aria-describedby="guess-help" />
+          <div class="scale" aria-hidden="true"><span>−10%</span><span>no change</span><span>+10%</span></div>
+          <p id="guess-help" class="help">Drag to pick how much the price will have moved when it first updates again.</p>
+        </div>
+        <button id="seal-btn" class="primary">Seal my guess</button>
+        <div id="sealed" class="sealed" hidden>
+          <div class="ice-card" aria-hidden="true"><span id="sealed-value"></span></div>
+          <p class="draft-label"><strong>Sealed on this device only.</strong> It's a draft, not on any blockchain yet.</p>
+          <div class="onchain" id="onchain"></div>
+          <button id="challenge-btn" class="ghost">Challenge a friend</button>
+          <p id="challenge-msg" class="help" role="status"></p>
+        </div>
+      </section>
+
+      <section class="replay" aria-labelledby="replay-title">
+        <p class="replay-label">Historical replay · real recorded data · not live</p>
+        <h2 id="replay-title">Try a thaw right now</h2>
+        <p class="help">On Friday, Dec 4, 2026, NVIDIA's onchain price froze at <strong id="rp-anchor-price"></strong>. Guess where it woke up, then thaw it.</p>
+        <div id="replay-tile" class="tile frozen">
+          <div class="frost" aria-hidden="true"></div>
+          <svg class="cracks" viewBox="0 0 400 200" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M200 0 L188 46 L214 80 L176 120 L206 160 L190 200" />
+            <path d="M188 46 L120 30 L60 52" />
+            <path d="M214 80 L290 66 L360 96" />
+            <path d="M176 120 L110 150 L40 140" />
+            <path d="M206 160 L280 176 L340 200" />
+          </svg>
+          <div class="tile-body">
+            <div class="tile-top"><span class="ticker">NVDA</span><span class="badge" id="rp-badge">Frozen 50h · Dec 4–7</span></div>
+            <p class="price" id="rp-price"></p>
+            <p class="tile-line" id="rp-line">Your guess decides your score. The thaw decides the truth.</p>
+          </div>
+        </div>
+        <div class="guess compact">
+          <output id="rp-out" for="rp-guess" class="guess-out">+0.0%</output>
+          <input id="rp-guess" type="range" min="-1000" max="1000" step="10" value="0" aria-label="Your replay guess" />
+        </div>
+        <button id="thaw-btn" class="primary">Thaw it</button>
+        <div id="rp-result" class="result" hidden aria-live="polite"></div>
+        <div id="rp-onchain" class="help"></div>
+      </section>
+
+      <details class="rules">
+        <summary>How it stays fair</summary>
+        <ul>
+          <li><strong>No stakes.</strong> No money, no token, nothing to buy or trade. Scores are just points.</li>
+          <li><strong>Sealed means hidden.</strong> Your guess is locked as a fingerprint (a hash) bound to you and to this round. Nobody, including us, can see it until you open it after sealing closes.</li>
+          <li><strong>The first update decides.</strong> The round settles on the very first price update after the freeze (the next round number of the feed). Nobody can pick a later, more convenient one.</li>
+          <li><strong>Early thaw cancels.</strong> If the price wakes up before sealing closes, the round is cancelled, not scored.</li>
+          <li><strong>No evidence, no result.</strong> If the thaw isn't delivered in time, anyone can cancel the round.</li>
+          <li><strong>One honest caveat:</strong> the price lives on Base mainnet and the game runs on Base Sepolia (a test network). A single relayer copies the numbers across, with every raw field published so anyone can check them against mainnet. That's verifiable, not trustless.</li>
+          <li><strong>Scoring:</strong> 1000 points for an exact call, minus 1 point for every 0.01% you miss by.</li>
+        </ul>
+      </details>
+
+      <footer class="foot">
+        <p>Built for Base Stocks Maxxing. Not financial advice. Not available as a trading product anywhere.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

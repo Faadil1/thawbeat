@@ -1,0 +1,15 @@
+{
+ "anchorRoundId": "36893488147419105462",
+ "feed": "0x04689a41629776563E6822F76f2e57D148d28513",
+ "kind": "thaw",
+ "note": "HISTORICAL REPLAY of a past freeze. Not a live round.",
+ "sourceBlock": 69267937,
+ "sourceChainId": 8453,
+ "symbol": "NVDAc",
+ "thawRound": {
+  "answer": "13699588251",
+  "roundId": "36893488147419105463",
+  "startedAt": 1796605208,
+  "updatedAt": 1796605224
+ }
+}
